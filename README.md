@@ -11,3 +11,19 @@ npm run dev
 ```
 
 O projeto ficará disponível em [http://localhost:3000](http://localhost:3000).
+
+## Como rodar o projeto em container Docker
+
+Para executar o projeto em um container Docker, siga os passos abaixo:
+
+1. **Construa e inicie o container com Docker Compose:**
+
+```bash
+docker-compose up --build
+```
+
+2. O projeto ficará disponível em [http://localhost:3001](http://localhost:3001).
+
+> **Observação:**  
+> Certifique-se de que a porta 3001 está livre em sua máquina.  
+> Para parar o container, utilize `Ctrl+C` ou rode `docker-compose down`.
