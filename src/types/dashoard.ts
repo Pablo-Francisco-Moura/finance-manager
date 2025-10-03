@@ -7,3 +7,5 @@ export type TypeTransaction = {
   currency: string;
   transaction_type: "deposit" | "withdraw";
 };
+
+export type TypeTableColumn = { label: string; searchBy?: string };
