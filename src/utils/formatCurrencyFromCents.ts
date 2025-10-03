@@ -1,4 +1,4 @@
-export function formatCurrencyFromCents(cents: number, currency?: string) {
+export const formatCurrencyFromCents = (cents: number, currency?: string) => {
   const value = cents / 100;
   const currencyCode = currency || "BRL";
   let locale = "pt-BR";
@@ -8,4 +8,4 @@ export function formatCurrencyFromCents(cents: number, currency?: string) {
     style: "currency",
     currency: currencyCode,
   }).format(value);
-}
+};

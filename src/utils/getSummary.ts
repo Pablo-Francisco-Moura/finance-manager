@@ -1,7 +1,7 @@
 import { TypeTransaction } from "@/types/dashoard";
 import { parseAmountToCents } from "./parseAmountToCents";
 
-export function getSummary(transactions: TypeTransaction[]) {
+export const getSummary = (transactions: TypeTransaction[]) => {
   const init = { revenues: 0, expenses: 0, pending: 0, totalBalance: 0 };
   const now = Date.now();
 
@@ -26,4 +26,4 @@ export function getSummary(transactions: TypeTransaction[]) {
     }
     return acc;
   }, init);
-}
+};
