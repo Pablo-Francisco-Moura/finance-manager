@@ -1,22 +1,24 @@
 import {
-  Table,
   Paper,
+  Table,
   TableRow,
-  TableBody,
   TableCell,
+  TableBody,
   TableHead,
   TableContainer,
+  TablePagination,
 } from "@mui/material";
 import {
   TABLE_COLUMNS,
   INITIAL_SEARCH_VALUES,
   FORMATTED_TRANSACTIONS,
+  ROWS_PER_PAGE_OPTIONS,
 } from "@/constants/dashboard";
 import { Search } from "@/components/Search";
 import { useState } from "react";
 import { getColumnValue } from "@/utils/getColumnValue";
 import { TypeValueSearch } from "@/types/search";
-import { TypeFormattedTransaction } from "@/types/dashoard";
+import { TypeFormattedTransaction, TypeRowsPerPage } from "@/types/dashoard";
 
 export function GridTable() {
   const [valueSearch, setValueSearch] = useState<TypeValueSearch>(
@@ -24,6 +26,13 @@ export function GridTable() {
   );
   const [listSearched, setListSearched] = useState<TypeFormattedTransaction[]>(
     FORMATTED_TRANSACTIONS
+  );
+  const [page, setPage] = useState(0);
+  const [rowsPerPage, setRowsPerPage] = useState<TypeRowsPerPage>(10);
+
+  const paginatedList = listSearched.slice(
+    page * rowsPerPage,
+    page * rowsPerPage + rowsPerPage
   );
 
   return (
@@ -59,17 +68,39 @@ export function GridTable() {
         </TableHead>
 
         <TableBody>
-          {listSearched.map((transaction, index) => (
-            <TableRow key={index}>
+          {paginatedList.map((transaction, index) => (
+            <TableRow key={index + page * rowsPerPage}>
               {TABLE_COLUMNS.map((column) => (
-                <TableCell key={`${column.label}-cell-${index}`}>
-                  {getColumnValue({ index, column: column.label, transaction })}
+                <TableCell
+                  key={`${column.label}-cell-${index + page * rowsPerPage}`}
+                >
+                  {getColumnValue({
+                    index: index + page * rowsPerPage,
+                    column: column.label,
+                    transaction,
+                  })}
                 </TableCell>
               ))}
             </TableRow>
           ))}
         </TableBody>
       </Table>
+      <TablePagination
+        page={page}
+        count={listSearched.length}
+        component="div"
+        rowsPerPage={rowsPerPage}
+        onPageChange={(_, newPage) => setPage(newPage)}
+        rowsPerPageOptions={ROWS_PER_PAGE_OPTIONS}
+        onRowsPerPageChange={(e) => {
+          const newRowsPerPage = parseInt(
+            e.target.value,
+            10
+          ) as TypeRowsPerPage;
+          setRowsPerPage(newRowsPerPage);
+          setPage(0);
+        }}
+      />
     </TableContainer>
   );
 }
