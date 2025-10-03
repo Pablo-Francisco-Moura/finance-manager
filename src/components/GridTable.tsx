@@ -15,9 +15,9 @@ import {
   ROWS_PER_PAGE_OPTIONS,
 } from "@/constants/dashboard";
 import { Search } from "@/components/Search";
-import { useState } from "react";
 import { getColumnValue } from "@/utils/getColumnValue";
 import { TypeValueSearch } from "@/types/search";
+import { useEffect, useState } from "react";
 import { TypeFormattedTransaction, TypeRowsPerPage } from "@/types/dashoard";
 
 export function GridTable() {
@@ -34,6 +34,10 @@ export function GridTable() {
     page * rowsPerPage,
     page * rowsPerPage + rowsPerPage
   );
+
+  useEffect(() => {
+    setPage(0);
+  }, [listSearched.length]);
 
   return (
     <TableContainer component={Paper} sx={{ padding: "12px" }}>
