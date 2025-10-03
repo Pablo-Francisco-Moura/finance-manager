@@ -1,1 +1,1 @@
-export const INPUTS = ["password", "text"] as const;
+export const INPUTS = ["text", "password"] as const;

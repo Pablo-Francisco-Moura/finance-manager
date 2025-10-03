@@ -1,9 +1,9 @@
 "use client";
 import { INPUTS } from "@/constants/login";
-import { Button } from "@mui/material";
 import { useAuth } from "../context/AuthContext";
 import { useRouter } from "next/navigation";
 import { FormInput } from "@/components/FormInput";
+import { Button, Typography } from "@mui/material";
 import { useState, useEffect } from "react";
 
 export default function Login() {
@@ -31,7 +31,7 @@ export default function Login() {
       login();
       router.replace("/dashboard");
     } else {
-      setError("Usuário ou senha inválidos");
+      setError("Invalid username or password!");
     }
   }
 
@@ -45,7 +45,8 @@ export default function Login() {
         justifyContent: "center",
       }}
     >
-      <h1>Login</h1>
+      <Typography variant="h4">Login</Typography>
+
       <form
         style={{
           gap: "1rem",
@@ -65,10 +66,11 @@ export default function Login() {
             required
           />
         ))}
+
         <Button type="submit" variant="contained">
           Login
         </Button>
-        {error && <span style={{ color: "red" }}>{error}</span>}
+        {error && <Typography color="error">{error}</Typography>}
       </form>
     </div>
   );
