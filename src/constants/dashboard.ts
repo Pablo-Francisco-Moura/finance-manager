@@ -1,17 +1,28 @@
-import { TypeTransaction } from "@/types/dashoard";
+import { TypeTableColumn, TypeTransaction } from "@/types/dashoard";
 import transactionsData from "@/json/transactions.json";
 
 export const TRANSACTIONS: TypeTransaction[] = (
   transactionsData as TypeTransaction[]
 ).slice(0, 50);
 
-export const TABLE_COLUMNS = [
-  "N°",
-  "Date",
-  "Value",
-  "Type",
-  "Currency",
-  "Account",
-  "Industry",
-  "State",
+export const TABLE_COLUMNS: TypeTableColumn[] = [
+  { label: "N°" },
+  { label: "Date", searchBy: "date" },
+  { label: "Value", searchBy: "amount" },
+  { label: "Type", searchBy: "transaction_type" },
+  { label: "Currency", searchBy: "currency" },
+  { label: "Account", searchBy: "account" },
+  { label: "Industry", searchBy: "industry" },
+  { label: "State", searchBy: "state" },
 ] as const;
+
+export const INITIAL_SEARCH_VALUES = {
+  "N°": "",
+  date: "",
+  amount: "",
+  transaction_type: "",
+  currency: "",
+  account: "",
+  industry: "",
+  state: "",
+};
