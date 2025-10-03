@@ -13,6 +13,7 @@ const Card = styled.div<{ bg: string }>`
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
   min-height: 96px;
   border-radius: 12px;
+  margin-bottom: 12px;
   flex-direction: column;
   justify-content: center;
 `;
@@ -43,10 +44,10 @@ export function FinancialSummary() {
       bg: "#2e7d32",
     },
     {
-      key: "despesas",
-      title: "Despesas",
+      key: "expenses",
+      title: "Expenses",
       value: formatCurrencyFromCents(
-        summary.despesas,
+        summary.expenses,
         TRANSACTIONS[0]?.currency
       ),
       bg: "#c62828",
@@ -72,10 +73,17 @@ export function FinancialSummary() {
   ];
 
   return (
-    <div>
-      <Typography variant="h6">Financial Summary</Typography>
+    <div
+      style={{
+        overflowY: "auto",
+        minWidth: "200px",
+      }}
+    >
+      <Typography variant="h6" noWrap>
+        Financial Summary
+      </Typography>
       {cards.map(({ key, title, value, bg }) => (
-        <Card key={key} bg={bg} style={{ marginBottom: "12px" }}>
+        <Card key={key} bg={bg}>
           <Title>{title}</Title>
           <Value>{value}</Value>
         </Card>

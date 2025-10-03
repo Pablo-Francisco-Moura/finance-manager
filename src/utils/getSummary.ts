@@ -2,7 +2,7 @@ import { TypeTransaction } from "@/types/dashoard";
 import { parseAmountToCents } from "./parseAmountToCents";
 
 export function getSummary(transactions: TypeTransaction[]) {
-  const init = { revenues: 0, despesas: 0, pending: 0, totalBalance: 0 };
+  const init = { revenues: 0, expenses: 0, pending: 0, totalBalance: 0 };
   const now = Date.now();
 
   return transactions.reduce((acc, tx) => {
@@ -20,7 +20,7 @@ export function getSummary(transactions: TypeTransaction[]) {
         acc.totalBalance += cents;
         break;
       case "withdraw":
-        acc.despesas += cents;
+        acc.expenses += cents;
         acc.totalBalance -= cents;
         break;
     }
