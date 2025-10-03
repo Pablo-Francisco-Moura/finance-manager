@@ -1,6 +1,9 @@
 "use client";
+import { INPUTS } from "@/constants/login";
+import { Button } from "@mui/material";
 import { useAuth } from "../context/AuthContext";
 import { useRouter } from "next/navigation";
+import { FormInput } from "@/components/FormInput";
 import { useState, useEffect } from "react";
 
 export default function Login() {
@@ -52,21 +55,19 @@ export default function Login() {
         }}
         onSubmit={handleSubmit}
       >
-        <input
-          type="text"
-          placeholder="user"
-          value={user}
-          onChange={(e) => setUser(e.target.value)}
-          required
-        />
-        <input
-          type="password"
-          placeholder="Password"
-          value={pass}
-          onChange={(e) => setPass(e.target.value)}
-          required
-        />
-        <button type="submit">Login</button>
+        {INPUTS.map((input) => (
+          <FormInput
+            key={input}
+            type={input}
+            label={input === "password" ? "Password" : "User"}
+            value={input === "password" ? pass : user}
+            setValue={input === "password" ? setPass : setUser}
+            required
+          />
+        ))}
+        <Button type="submit" variant="contained">
+          Login
+        </Button>
         {error && <span style={{ color: "red" }}>{error}</span>}
       </form>
     </div>
