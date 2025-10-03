@@ -5,5 +5,5 @@ export type TypeTransaction = {
   account: string;
   industry: string;
   currency: string;
-  transaction_type: string;
+  transaction_type: "deposit" | "withdraw" | "pending";
 };
