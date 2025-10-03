@@ -15,10 +15,10 @@ export default function Dashboard() {
     <div
       style={{
         display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
         minHeight: "100vh",
+        alignItems: "center",
+        flexDirection: "column",
+        justifyContent: "center",
       }}
     >
       <h1>Dashboard</h1>
