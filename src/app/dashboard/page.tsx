@@ -17,14 +17,13 @@ export default function Dashboard() {
     <div
       style={{
         flex: 1,
-        margin: "10px",
+        margin: "12px",
         display: "flex",
         overflow: "auto",
         alignItems: "center",
+        borderRadius: "10px",
         flexDirection: "column",
         justifyContent: "center",
-        border: "3px solid blue",
-        borderRadius: "10px",
       }}
     >
       <Typography variant="h4">Dashboard</Typography>
@@ -33,7 +32,6 @@ export default function Dashboard() {
 
       <div
         style={{
-          border: "1px solid red",
           flex: 1,
           width: "100%",
           height: "100%",
