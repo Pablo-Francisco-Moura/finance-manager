@@ -1,6 +1,8 @@
 "use client";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { Typography } from "@mui/material";
+import { TRANSACTIONS } from "@/constants/transactions";
 
 export default function Dashboard() {
   const router = useRouter();
@@ -27,7 +29,25 @@ export default function Dashboard() {
     >
       <Typography variant="h4">Dashboard</Typography>
 
-      <p>Welcome! You are logged in.</p>
+      <Typography variant="body1">Welcome! You are logged in.</Typography>
+
+      <div
+        style={{
+          border: "1px solid red",
+          flex: 1,
+          width: "100%",
+        }}
+      >
+        {TRANSACTIONS.map((t) => (
+          <div
+            key={t.date}
+            style={{ display: "flex", gap: "1rem", border: "1px solid red" }}
+          >
+            <Typography variant="body2">{t.date}</Typography>
+            <Typography variant="body2">{t.amount}</Typography>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
