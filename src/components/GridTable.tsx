@@ -8,6 +8,18 @@ import {
   TableContainer,
 } from "@mui/material";
 import { TRANSACTIONS } from "@/constants/transactions";
+import { getColumnValue } from "@/utils/getColumnValue";
+
+const TABLE_COLUMNS = [
+  "N°",
+  "Date",
+  "Value",
+  "Type",
+  "Currency",
+  "Account",
+  "Industry",
+  "State",
+];
 
 export function GridTable() {
   return (
@@ -20,27 +32,19 @@ export function GridTable() {
       <Table>
         <TableHead>
           <TableRow>
-            <TableCell>N°</TableCell>
-            <TableCell>Date</TableCell>
-            <TableCell>Value</TableCell>
-            <TableCell>Type</TableCell>
-            <TableCell>Currency</TableCell>
-            <TableCell>Account</TableCell>
-            <TableCell>Industry</TableCell>
-            <TableCell>State</TableCell>
+            {TABLE_COLUMNS.map((column) => (
+              <TableCell key={`${column}-header`}>{column}</TableCell>
+            ))}
           </TableRow>
         </TableHead>
         <TableBody>
-          {TRANSACTIONS.map((tx, idx) => (
-            <TableRow key={idx}>
-              <TableCell>{idx}</TableCell>
-              <TableCell>{new Date(tx.date).toLocaleDateString()}</TableCell>
-              <TableCell>{tx.amount}</TableCell>
-              <TableCell>{tx.transaction_type}</TableCell>
-              <TableCell>{tx.currency}</TableCell>
-              <TableCell>{tx.account}</TableCell>
-              <TableCell>{tx.industry}</TableCell>
-              <TableCell>{tx.state}</TableCell>
+          {TRANSACTIONS.map((transaction, index) => (
+            <TableRow key={index}>
+              {TABLE_COLUMNS.map((column) => (
+                <TableCell key={`${column}-cell-${index}`}>
+                  {getColumnValue({ index, column, transaction })}
+                </TableCell>
+              ))}
             </TableRow>
           ))}
         </TableBody>
