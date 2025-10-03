@@ -14,14 +14,18 @@ export default function Dashboard() {
   return (
     <div
       style={{
+        flex: 1,
+        margin: "10px",
         display: "flex",
-        minHeight: "100vh",
+        overflow: "auto",
         alignItems: "center",
         flexDirection: "column",
         justifyContent: "center",
+        border: "3px solid blue",
+        borderRadius: "10px",
       }}
     >
-      <h1>Dashboard</h1>
+      <Typography variant="h4">Dashboard</Typography>
 
       <p>Welcome! You are logged in.</p>
     </div>
