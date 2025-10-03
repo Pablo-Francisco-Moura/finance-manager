@@ -7,19 +7,8 @@ import {
   TableHead,
   TableContainer,
 } from "@mui/material";
-import { TRANSACTIONS } from "@/constants/transactions";
 import { getColumnValue } from "@/utils/getColumnValue";
-
-const TABLE_COLUMNS = [
-  "N°",
-  "Date",
-  "Value",
-  "Type",
-  "Currency",
-  "Account",
-  "Industry",
-  "State",
-];
+import { TABLE_COLUMNS, TRANSACTIONS } from "@/constants/dashboard";
 
 export function GridTable() {
   return (

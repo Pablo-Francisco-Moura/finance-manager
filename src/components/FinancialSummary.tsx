@@ -2,7 +2,7 @@ import React from "react";
 import styled from "styled-components";
 import { Typography } from "@mui/material";
 import { getSummary } from "@/utils/getSummary";
-import { TRANSACTIONS } from "@/constants/transactions";
+import { TRANSACTIONS } from "@/constants/dashboard";
 import { formatCurrencyFromCents } from "@/utils/formatCurrencyFromCents";
 
 const Card = styled.div<{ bg: string }>`
