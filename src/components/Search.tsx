@@ -55,9 +55,8 @@ export function Search({
       });
     });
 
-    setError(
-      filtered.length === 0 && Object.values(valueSearch).some((v) => v)
-    );
+    setError(inputValue.length > 0 && filtered.length === 0);
+
     if (JSON.stringify(lastFilteredRef.current) !== JSON.stringify(filtered)) {
       lastFilteredRef.current = filtered;
       setListSearched(filtered);
