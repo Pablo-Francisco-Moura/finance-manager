@@ -53,8 +53,8 @@ export function FinancialSummary() {
       bg: "#c62828",
     },
     {
-      key: "pendentes",
-      title: "Pendentes",
+      key: "pending",
+      title: "Pending",
       value: formatCurrencyFromCents(
         summary.pending,
         TRANSACTIONS[0]?.currency
