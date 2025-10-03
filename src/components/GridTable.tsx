@@ -40,7 +40,14 @@ export function GridTable() {
   }, [listSearched.length]);
 
   return (
-    <TableContainer component={Paper} sx={{ padding: "12px" }}>
+    <TableContainer
+      component={Paper}
+      sx={{
+        display: "flex",
+        padding: "12px",
+        flexDirection: "column",
+      }}
+    >
       <Table>
         <TableHead>
           <TableRow>
@@ -90,6 +97,9 @@ export function GridTable() {
         </TableBody>
       </Table>
       <TablePagination
+        sx={{
+          marginTop: "auto",
+        }}
         page={page}
         count={listSearched.length}
         component="div"
