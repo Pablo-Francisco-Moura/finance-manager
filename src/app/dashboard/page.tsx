@@ -1,6 +1,7 @@
 "use client";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { GridTable } from "@/components/GridTable";
 import { Typography } from "@mui/material";
 import { FinancialSummary } from "@/components/FinancialSummary";
 
@@ -41,6 +42,7 @@ export default function Dashboard() {
       >
         {/* <GridTable /> */}
         <FinancialSummary />
+        <GridTable />
       </div>
     </div>
   );
