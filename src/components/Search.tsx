@@ -37,10 +37,9 @@ export function Search({
   };
 
   useEffect(() => {
-    // Filtra considerando todos os campos preenchidos em valueSearch
     const filtered = list.filter((item) => {
       return Object.entries(valueSearch).every(([key, searchValue]) => {
-        if (!searchValue) return true; // Ignora campos vazios
+        if (!searchValue) return true;
         const itemValue = item?.[key];
         if (itemValue == null) return false;
         if (typeof itemValue === "object" && "name" in itemValue) {
@@ -67,8 +66,14 @@ export function Search({
 
   return (
     <TextField
+      sx={{
+        "& .MuiOutlinedInput-root": {
+          borderRadius: "50px",
+        },
+      }}
       value={inputValue}
       error={error}
+      focused={inputValue.length > 0 || error ? true : undefined}
       variant="outlined"
       onChange={handleSearch}
       disabled={list.length === 0}
