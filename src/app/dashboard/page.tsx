@@ -2,7 +2,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Typography } from "@mui/material";
-import { TRANSACTIONS } from "@/constants/transactions";
+import { FinancialSummary } from "@/components/FinancialSummary";
 
 export default function Dashboard() {
   const router = useRouter();
@@ -36,17 +36,13 @@ export default function Dashboard() {
           border: "1px solid red",
           flex: 1,
           width: "100%",
+          height: "100%",
+          display: "flex",
+          overflow: "auto",
         }}
       >
-        {TRANSACTIONS.map((t) => (
-          <div
-            key={t.date}
-            style={{ display: "flex", gap: "1rem", border: "1px solid red" }}
-          >
-            <Typography variant="body2">{t.date}</Typography>
-            <Typography variant="body2">{t.amount}</Typography>
-          </div>
-        ))}
+        {/* <GridTable /> */}
+        <FinancialSummary />
       </div>
     </div>
   );
