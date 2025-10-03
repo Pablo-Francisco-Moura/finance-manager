@@ -36,19 +36,19 @@ export default function Login() {
     <div
       style={{
         display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
         minHeight: "100vh",
+        alignItems: "center",
+        flexDirection: "column",
+        justifyContent: "center",
       }}
     >
       <h1>Login</h1>
       <form
         style={{
-          display: "flex",
-          flexDirection: "column",
           gap: "1rem",
           width: "300px",
+          display: "flex",
+          flexDirection: "column",
         }}
         onSubmit={handleSubmit}
       >
