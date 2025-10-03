@@ -8,22 +8,23 @@ import {
   TableContainer,
 } from "@mui/material";
 import {
-  TRANSACTIONS,
   TABLE_COLUMNS,
   INITIAL_SEARCH_VALUES,
+  FORMATTED_TRANSACTIONS,
 } from "@/constants/dashboard";
 import { Search } from "@/components/Search";
 import { useState } from "react";
 import { getColumnValue } from "@/utils/getColumnValue";
 import { TypeValueSearch } from "@/types/search";
-import { TypeTransaction } from "@/types/dashoard";
+import { TypeFormattedTransaction } from "@/types/dashoard";
 
 export function GridTable() {
   const [valueSearch, setValueSearch] = useState<TypeValueSearch>(
     INITIAL_SEARCH_VALUES
   );
-  const [listSearched, setListSearched] =
-    useState<TypeTransaction[]>(TRANSACTIONS);
+  const [listSearched, setListSearched] = useState<TypeFormattedTransaction[]>(
+    FORMATTED_TRANSACTIONS
+  );
 
   return (
     <TableContainer component={Paper} sx={{ padding: "12px" }}>
@@ -44,7 +45,7 @@ export function GridTable() {
               <TableCell key={`${column}-search`}>
                 {column.searchBy ? (
                   <Search
-                    list={TRANSACTIONS}
+                    list={FORMATTED_TRANSACTIONS}
                     searchBy={column.searchBy}
                     placeholder={`Search ${column.label}`}
                     valueSearch={valueSearch}
