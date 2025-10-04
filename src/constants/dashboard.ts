@@ -32,3 +32,10 @@ export const INITIAL_SEARCH_VALUES = {
 };
 
 export const ROWS_PER_PAGE_OPTIONS = [5, 10, 25, 50] as const;
+
+export const DATE_KEYS = ["from", "to"] as const;
+
+export const INITIAL_DATES = {
+  from: null,
+  to: null,
+};
