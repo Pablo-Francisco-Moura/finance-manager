@@ -8,8 +8,8 @@ export const TRANSACTIONS_DATA = mapTransactionsData(
 
 export const TABLE_COLUMNS: TypeTableColumn[] = [
   { label: "N°" },
-  { label: "Date", searchBy: "date" },
-  { label: "Value", searchBy: "amount" },
+  { label: "Date", searchBy: "formattedDate" },
+  { label: "Value", searchBy: "formattedAmount" },
   { label: "Type", searchBy: "transaction_type" },
   { label: "Currency", searchBy: "currency" },
   { label: "Account", searchBy: "account" },

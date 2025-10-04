@@ -10,7 +10,6 @@ interface Props {
   placeholder: string;
   valueSearch: TypeValueSearch;
   setValueSearch: TypeSetValueSearch;
-  setListSearched: (list: any[]) => void;
 }
 
 export function Search({
@@ -19,7 +18,6 @@ export function Search({
   placeholder,
   valueSearch,
   setValueSearch,
-  setListSearched,
 }: Props) {
   const lastFilteredRef = useRef<any[]>([]);
 
@@ -59,9 +57,8 @@ export function Search({
 
     if (JSON.stringify(lastFilteredRef.current) !== JSON.stringify(filtered)) {
       lastFilteredRef.current = filtered;
-      setListSearched(filtered);
     }
-  }, [list, valueSearch, setListSearched]);
+  }, [list, valueSearch]);
 
   return (
     <TextField

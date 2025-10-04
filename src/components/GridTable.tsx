@@ -15,28 +15,64 @@ import {
   ROWS_PER_PAGE_OPTIONS,
 } from "@/constants/dashboard";
 import { Search } from "@/components/Search";
+import { useDateStore } from "@/store/dateStore";
 import { getColumnValue } from "@/utils/getColumnValue";
 import { TypeValueSearch } from "@/types/search";
+import { TypeRowsPerPage } from "@/types/dashoard";
 import { useEffect, useState } from "react";
-import { TypeRowsPerPage, TypeTransaction } from "@/types/dashoard";
 
 export function GridTable() {
+  const { fromDate, toDate } = useDateStore();
+
+  const [page, setPage] = useState(0);
   const [valueSearch, setValueSearch] = useState<TypeValueSearch>(
     INITIAL_SEARCH_VALUES
   );
-  const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState<TypeRowsPerPage>(10);
-  const [listSearched, setListSearched] =
-    useState<TypeTransaction[]>(TRANSACTIONS_DATA);
+  const [transactions, setTransactions] = useState(TRANSACTIONS_DATA);
 
-  const paginatedList = listSearched.slice(
+  const applyFilters = () => {
+    let filteredTransactions = [...TRANSACTIONS_DATA];
+
+    if (fromDate) {
+      const from = new Date(fromDate).getTime();
+      filteredTransactions = filteredTransactions.filter((t) => t.date >= from);
+    }
+    if (toDate) {
+      const to = new Date(toDate).getTime();
+      filteredTransactions = filteredTransactions.filter((t) => t.date <= to);
+    }
+
+    filteredTransactions = filteredTransactions.filter((item) => {
+      return Object.entries(valueSearch).every(([key, searchValue]) => {
+        if (!searchValue) return true;
+        const itemValue = item?.[key];
+        if (itemValue == null) return false;
+        if (typeof itemValue === "object" && "name" in itemValue) {
+          return itemValue.name
+            .toString()
+            .toLowerCase()
+            .includes(searchValue.toLowerCase());
+        }
+        return itemValue
+          .toString()
+          .toLowerCase()
+          .includes(searchValue.toLowerCase());
+      });
+    });
+
+    setTransactions(filteredTransactions);
+  };
+
+  useEffect(() => {
+    applyFilters();
+    setPage(0);
+  }, [fromDate, toDate, valueSearch]);
+
+  const paginatedList = transactions.slice(
     page * rowsPerPage,
     page * rowsPerPage + rowsPerPage
   );
-
-  useEffect(() => {
-    setPage(0);
-  }, [listSearched.length]);
 
   return (
     <TableContainer
@@ -70,7 +106,6 @@ export function GridTable() {
                     placeholder={`Search ${column.label}`}
                     valueSearch={valueSearch}
                     setValueSearch={setValueSearch}
-                    setListSearched={setListSearched}
                   />
                 ) : null}
               </TableCell>
@@ -101,7 +136,7 @@ export function GridTable() {
           marginTop: "auto",
         }}
         page={page}
-        count={listSearched.length}
+        count={transactions.length}
         component="div"
         rowsPerPage={rowsPerPage}
         onPageChange={(_, newPage) => setPage(newPage)}

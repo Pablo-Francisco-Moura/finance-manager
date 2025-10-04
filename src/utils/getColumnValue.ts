@@ -1,9 +1,9 @@
-import { TypeFormattedTransaction, TypeTransaction } from "@/types/dashoard";
+import { TypeTransaction } from "@/types/dashoard";
 
 interface Props {
   index: number;
   column: string;
-  transaction: TypeTransaction | TypeFormattedTransaction;
+  transaction: TypeTransaction;
 }
 
 export const getColumnValue = ({ index, column, transaction }: Props) => {
@@ -16,7 +16,7 @@ export const getColumnValue = ({ index, column, transaction }: Props) => {
         : new Date(transaction.date).toLocaleDateString();
 
     case "Value":
-      return `R$ ${transaction.amount}`;
+      return `R$ ${transaction.formattedAmount}`;
     case "Type":
       return transaction.transaction_type;
     case "Currency":
