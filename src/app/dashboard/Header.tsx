@@ -13,9 +13,13 @@ interface Props {
 }
 
 export function Header({ openFilters, setOpenFilters }: Props) {
-  const { fromDate, toDate, setDates } = useDateStore();
+  const { fromDate, toDate, loadDates, setDates } = useDateStore();
 
   const [hasFilters, setHasFilters] = useState<TypeHasFilter[]>([]);
+
+  useEffect(() => {
+    loadDates();
+  }, [loadDates]);
 
   useEffect(() => {
     let updatedHasFilters: TypeHasFilter[] = [];
