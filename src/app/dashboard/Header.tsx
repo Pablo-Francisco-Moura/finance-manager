@@ -4,30 +4,76 @@ import { useState, useEffect } from "react";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import dayjs, { Dayjs } from "dayjs";
 
+type TypeDates = {
+  from: Dayjs | null;
+  to: Dayjs | null;
+};
+
 export function Header() {
-  const [value, setValue] = useState<Dayjs | null>(null);
+  const [dates, setDates] = useState<TypeDates>({ from: null, to: null });
 
   useEffect(() => {
-    const stored = localStorage.getItem("dashboard-date");
-    if (stored) {
-      setValue(dayjs(stored));
+    const storedFrom = localStorage.getItem("from-date");
+    const storedTo = localStorage.getItem("to-date");
+    if (storedFrom) {
+      setDates((prev) => ({ ...prev, from: dayjs(storedFrom) }));
+    }
+    if (storedTo) {
+      setDates((prev) => ({ ...prev, to: dayjs(storedTo) }));
     }
   }, []);
 
   useEffect(() => {
-    if (value) {
-      localStorage.setItem("dashboard-date", value.toISOString());
+    if (dates.from) {
+      localStorage.setItem("from-date", dates.from.toISOString());
     }
-  }, [value]);
+    if (dates.to) {
+      localStorage.setItem("to-date", dates.to.toISOString());
+    }
+  }, [dates]);
+
+  const focusedFrom = dates.from !== null;
+  const focusedColorFrom = focusedFrom ? "primary.main" : undefined;
+
+  const focusedTo = dates.to !== null;
+  const focusedColorTo = focusedTo ? "primary.main" : undefined;
 
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs}>
-      <DatePicker
-        sx={{ border: "1px solid red" }}
-        label="Controlled picker"
-        value={value}
-        onChange={(newValue) => setValue(newValue)}
-      />
+      <div style={{ display: "flex", gap: "12px" }}>
+        <DatePicker
+          sx={{
+            ".MuiPickersOutlinedInput-notchedOutline": {
+              borderColor: focusedColorFrom,
+              borderWidth: focusedFrom ? 2 : undefined,
+            },
+            ".MuiFormLabel-root": {
+              color: focusedColorFrom,
+            },
+          }}
+          label="From"
+          value={dates.from}
+          onChange={(newValue) =>
+            setDates((prev) => ({ ...prev, from: newValue }))
+          }
+        />
+        <DatePicker
+          sx={{
+            ".MuiPickersOutlinedInput-notchedOutline": {
+              borderColor: focusedColorTo,
+              borderWidth: focusedTo ? 2 : undefined,
+            },
+            ".MuiFormLabel-root": {
+              color: focusedColorTo,
+            },
+          }}
+          label="To"
+          value={dates.to}
+          onChange={(newValue) =>
+            setDates((prev) => ({ ...prev, to: newValue }))
+          }
+        />
+      </div>
     </LocalizationProvider>
   );
 }
