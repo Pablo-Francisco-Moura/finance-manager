@@ -1,9 +1,9 @@
-import React from "react";
-import styled from "styled-components";
 import { Typography } from "@mui/material";
 import { getSummary } from "@/utils/getSummary";
 import { TRANSACTIONS } from "@/constants/dashboard";
 import { formatCurrencyFromCents } from "@/utils/formatCurrencyFromCents";
+import React from "react";
+import styled from "styled-components";
 
 const Card = styled.div<{ bg: string }>`
   color: #fff;
@@ -13,7 +13,6 @@ const Card = styled.div<{ bg: string }>`
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
   min-height: 96px;
   border-radius: 12px;
-  margin-bottom: 12px;
   flex-direction: column;
   justify-content: center;
 `;
@@ -75,11 +74,19 @@ export function FinancialSummary() {
   return (
     <div
       style={{
-        overflowY: "auto",
+        gap: "12px",
+        width: "250px",
+        height: "100%",
+        display: "flex",
+        padding: "12px",
         minWidth: "200px",
+        overflowY: "auto",
+        borderRadius: "10px",
+        flexDirection: "column",
+        backgroundColor: "#fff",
       }}
     >
-      <Typography variant="h6" noWrap>
+      <Typography align="center" color="text.primary" variant="h6" noWrap>
         Financial Summary
       </Typography>
       {cards.map(({ key, title, value, bg }) => (

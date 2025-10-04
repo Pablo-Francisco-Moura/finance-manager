@@ -1,6 +1,6 @@
 "use client";
 import { Header } from "./Header";
-import { useEffect } from "react";
+import { Filters } from "@/components/Filters";
 import { useRouter } from "next/navigation";
 import { GridTable } from "@/components/GridTable";
 import { FinancialSummary } from "@/components/FinancialSummary";
@@ -21,6 +21,7 @@ export default function Dashboard() {
   return (
     <div
       style={{
+        gap: "12px",
         flex: 1,
         margin: "12px",
         display: "flex",
@@ -48,6 +49,7 @@ export default function Dashboard() {
         }}
       >
         <FinancialSummary />
+
         <GridTable />
       </div>
     </div>
