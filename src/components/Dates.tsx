@@ -5,6 +5,8 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { useDateStore } from "@/store/dateStore";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import dayjs from "dayjs";
+import CloseIcon from "@mui/icons-material/Close";
+import IconButton from "@mui/material/IconButton";
 
 export function Dates() {
   const { fromDate, toDate, setDates, loadDates } = useDateStore();
@@ -51,6 +53,26 @@ export function Dates() {
               } else {
                 setDates(fromDate, isoValue);
               }
+            }}
+            slotProps={{
+              textField: {
+                InputProps: {
+                  endAdornment: (date === "from" ? dates.from : dates.to) ? (
+                    <IconButton
+                      size="small"
+                      onClick={() => {
+                        if (date === "from") {
+                          setDates(null, toDate);
+                        } else {
+                          setDates(fromDate, null);
+                        }
+                      }}
+                    >
+                      <CloseIcon fontSize="small" />
+                    </IconButton>
+                  ) : null,
+                },
+              },
             }}
           />
         ))}
