@@ -1,33 +1,22 @@
-import { TypeDates } from "@/types/dashoard";
+import { useEffect } from "react";
+import { DATE_KEYS } from "@/constants/dashboard";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { useState, useEffect } from "react";
+import { useDateStore } from "@/store/dateStore";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { DATE_KEYS, INITIAL_DATES } from "@/constants/dashboard";
 import dayjs from "dayjs";
 
 export function Dates() {
-  const [dates, setDates] = useState<TypeDates>(INITIAL_DATES);
+  const { fromDate, toDate, setDates, loadDates } = useDateStore();
 
   useEffect(() => {
-    const storedFrom = localStorage.getItem("from-date");
-    const storedTo = localStorage.getItem("to-date");
-    if (storedFrom) {
-      setDates((prev) => ({ ...prev, from: dayjs(storedFrom) }));
-    }
-    if (storedTo) {
-      setDates((prev) => ({ ...prev, to: dayjs(storedTo) }));
-    }
-  }, []);
+    loadDates();
+  }, [loadDates]);
 
-  useEffect(() => {
-    if (dates.from) {
-      localStorage.setItem("from-date", dates.from.toISOString());
-    }
-    if (dates.to) {
-      localStorage.setItem("to-date", dates.to.toISOString());
-    }
-  }, [dates]);
+  const dates = {
+    from: fromDate ? dayjs(fromDate) : null,
+    to: toDate ? dayjs(toDate) : null,
+  };
 
   const focusedFrom = dates.from !== null;
   const focusedColorFrom = focusedFrom ? "primary.main" : undefined;
@@ -55,13 +44,14 @@ export function Dates() {
             }}
             label={date === "from" ? "From" : "To"}
             value={date === "from" ? dates.from : dates.to}
-            onChange={(newValue) =>
-              setDates((prev) =>
-                date === "from"
-                  ? { ...prev, from: newValue }
-                  : { ...prev, to: newValue }
-              )
-            }
+            onChange={(newValue) => {
+              const isoValue = newValue ? newValue.toISOString() : null;
+              if (date === "from") {
+                setDates(isoValue, toDate);
+              } else {
+                setDates(fromDate, isoValue);
+              }
+            }}
           />
         ))}
       </div>
