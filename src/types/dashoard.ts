@@ -1,3 +1,4 @@
+import { Dayjs } from "dayjs";
 import { ROWS_PER_PAGE_OPTIONS } from "@/constants/dashboard";
 
 export type TypeTransaction = {
@@ -23,3 +24,8 @@ export type TypeFormattedTransaction = {
 export type TypeTableColumn = { label: string; searchBy?: string };
 
 export type TypeRowsPerPage = (typeof ROWS_PER_PAGE_OPTIONS)[number];
+
+export type TypeDates = {
+  from: Dayjs | null;
+  to: Dayjs | null;
+};
