@@ -1,8 +1,8 @@
 "use client";
+import { Header } from "./Header";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { GridTable } from "@/components/GridTable";
-import { Typography } from "@mui/material";
 import { FinancialSummary } from "@/components/FinancialSummary";
 
 export default function Dashboard() {
@@ -25,11 +25,10 @@ export default function Dashboard() {
         borderRadius: "10px",
         flexDirection: "column",
         justifyContent: "center",
+        border: "1px solid red",
       }}
     >
-      <Typography variant="h4">Dashboard</Typography>
-
-      <Typography variant="body1">Welcome! You are logged in.</Typography>
+      <Header />
 
       <div
         style={{
@@ -39,6 +38,7 @@ export default function Dashboard() {
           height: "100%",
           display: "flex",
           overflow: "auto",
+          border: "1px solid red",
         }}
       >
         <FinancialSummary />
