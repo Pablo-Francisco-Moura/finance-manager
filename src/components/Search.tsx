@@ -77,7 +77,15 @@ export function Search({
         input: {
           startAdornment: searchBy ? (
             <InputAdornment position="start">
-              <SearchIcon />
+              <SearchIcon
+                color={
+                  error
+                    ? "error"
+                    : inputValue.length > 0
+                    ? "primary"
+                    : "inherit"
+                }
+              />
             </InputAdornment>
           ) : null,
           endAdornment: error ? (
