@@ -11,10 +11,7 @@ export const getColumnValue = ({ index, column, transaction }: Props) => {
     case "N°":
       return index;
     case "Date":
-      return typeof transaction.date === "string"
-        ? transaction.date
-        : new Date(transaction.date).toLocaleDateString();
-
+      return transaction.formattedDate;
     case "Value":
       return `R$ ${transaction.formattedAmount}`;
     case "Type":

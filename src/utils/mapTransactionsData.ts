@@ -1,5 +1,6 @@
 import { TypeTransaction } from "@/types/dashoard";
 import { formatNumberFromCents } from "./formatNumberFromCents";
+import dayjs from "dayjs";
 
 export const mapTransactionsData = (
   transactions: TypeTransaction[]
@@ -7,7 +8,7 @@ export const mapTransactionsData = (
   return transactions.map((transaction) => {
     return {
       ...transaction,
-      formattedDate: new Date(transaction.date).toLocaleDateString(),
+      formattedDate: dayjs(transaction.date).format("MM/DD/YYYY"),
       formattedAmount: formatNumberFromCents(Number(transaction.amount)),
     };
   });
