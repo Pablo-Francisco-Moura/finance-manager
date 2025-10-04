@@ -49,11 +49,23 @@ export function Dates() {
             onChange={(newValue) => {
               const isoValue = newValue ? newValue.toISOString() : null;
               if (date === "from") {
+                if (toDate && newValue && newValue.isAfter(dayjs(toDate))) {
+                  return;
+                }
                 setDates(isoValue, toDate);
               } else {
+                if (
+                  fromDate &&
+                  newValue &&
+                  newValue.isBefore(dayjs(fromDate))
+                ) {
+                  return;
+                }
                 setDates(fromDate, isoValue);
               }
             }}
+            minDate={date === "to" && fromDate ? dayjs(fromDate) : undefined}
+            maxDate={date === "from" && toDate ? dayjs(toDate) : undefined}
             slotProps={{
               textField: {
                 InputProps: {
