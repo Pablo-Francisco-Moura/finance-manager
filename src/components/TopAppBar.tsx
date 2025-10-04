@@ -23,8 +23,16 @@ export default function TopAppBar() {
           Finance Manager
         </Typography>
 
-        <Button color="inherit" onClick={handleLogout}>
-          <LogoutIcon /> Logout
+        <Button
+          sx={{ gap: "10px" }}
+          color="inherit"
+          variant="contained"
+          onClick={handleLogout}
+        >
+          <LogoutIcon color="primary" />
+          <Typography color="primary" fontWeight="fontWeightBold">
+            Logout
+          </Typography>
         </Button>
       </Toolbar>
     </AppBar>
