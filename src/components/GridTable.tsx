@@ -10,25 +10,24 @@ import {
 } from "@mui/material";
 import {
   TABLE_COLUMNS,
+  TRANSACTIONS_DATA,
   INITIAL_SEARCH_VALUES,
   ROWS_PER_PAGE_OPTIONS,
-  FORMATTED_TRANSACTIONS,
 } from "@/constants/dashboard";
 import { Search } from "@/components/Search";
 import { getColumnValue } from "@/utils/getColumnValue";
 import { TypeValueSearch } from "@/types/search";
 import { useEffect, useState } from "react";
-import { TypeFormattedTransaction, TypeRowsPerPage } from "@/types/dashoard";
+import { TypeRowsPerPage, TypeTransaction } from "@/types/dashoard";
 
 export function GridTable() {
   const [valueSearch, setValueSearch] = useState<TypeValueSearch>(
     INITIAL_SEARCH_VALUES
   );
-  const [listSearched, setListSearched] = useState<TypeFormattedTransaction[]>(
-    FORMATTED_TRANSACTIONS
-  );
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState<TypeRowsPerPage>(10);
+  const [listSearched, setListSearched] =
+    useState<TypeTransaction[]>(TRANSACTIONS_DATA);
 
   const paginatedList = listSearched.slice(
     page * rowsPerPage,
@@ -66,7 +65,7 @@ export function GridTable() {
               <TableCell key={`${column}-search`}>
                 {column.searchBy ? (
                   <Search
-                    list={FORMATTED_TRANSACTIONS}
+                    list={TRANSACTIONS_DATA}
                     searchBy={column.searchBy}
                     placeholder={`Search ${column.label}`}
                     valueSearch={valueSearch}

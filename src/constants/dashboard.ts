@@ -2,10 +2,7 @@ import { mapTransactionsData } from "@/utils/mapTransactionsData";
 import { TypeTableColumn, TypeTransaction } from "@/types/dashoard";
 import transactionsData from "@/json/transactions.json";
 
-export const TRANSACTIONS_DATA: TypeTransaction[] =
-  transactionsData as TypeTransaction[];
-
-export const FORMATTED_TRANSACTIONS = mapTransactionsData(
+export const TRANSACTIONS_DATA = mapTransactionsData(
   transactionsData as TypeTransaction[]
 );
 
