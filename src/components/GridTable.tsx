@@ -46,14 +46,8 @@ export function GridTable() {
     filteredTransactions = filteredTransactions.filter((item) => {
       return Object.entries(valueSearch).every(([key, searchValue]) => {
         if (!searchValue) return true;
-        const itemValue = item?.[key];
+        const itemValue = item?.[key as keyof typeof item];
         if (itemValue == null) return false;
-        if (typeof itemValue === "object" && "name" in itemValue) {
-          return itemValue.name
-            .toString()
-            .toLowerCase()
-            .includes(searchValue.toLowerCase());
-        }
         return itemValue
           .toString()
           .toLowerCase()
