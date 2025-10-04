@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import dayjs, { Dayjs } from "dayjs";
 
+const DATES = ["from", "to"] as const;
+
 type TypeDates = {
   from: Dayjs | null;
   to: Dayjs | null;
@@ -41,38 +43,32 @@ export function Header() {
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs}>
       <div style={{ display: "flex", gap: "12px" }}>
-        <DatePicker
-          sx={{
-            ".MuiPickersOutlinedInput-notchedOutline": {
-              borderColor: focusedColorFrom,
-              borderWidth: focusedFrom ? 2 : undefined,
-            },
-            ".MuiFormLabel-root": {
-              color: focusedColorFrom,
-            },
-          }}
-          label="From"
-          value={dates.from}
-          onChange={(newValue) =>
-            setDates((prev) => ({ ...prev, from: newValue }))
-          }
-        />
-        <DatePicker
-          sx={{
-            ".MuiPickersOutlinedInput-notchedOutline": {
-              borderColor: focusedColorTo,
-              borderWidth: focusedTo ? 2 : undefined,
-            },
-            ".MuiFormLabel-root": {
-              color: focusedColorTo,
-            },
-          }}
-          label="To"
-          value={dates.to}
-          onChange={(newValue) =>
-            setDates((prev) => ({ ...prev, to: newValue }))
-          }
-        />
+        {DATES.map((date) => (
+          <DatePicker
+            key={date}
+            sx={{
+              ".MuiPickersOutlinedInput-notchedOutline": {
+                borderColor:
+                  date === "from" ? focusedColorFrom : focusedColorTo,
+                borderWidth: (date === "from" ? focusedFrom : focusedTo)
+                  ? 2
+                  : undefined,
+              },
+              ".MuiFormLabel-root": {
+                color: date === "from" ? focusedColorFrom : focusedColorTo,
+              },
+            }}
+            label={date === "from" ? "From" : "To"}
+            value={date === "from" ? dates.from : dates.to}
+            onChange={(newValue) =>
+              setDates((prev) =>
+                date === "from"
+                  ? { ...prev, from: newValue }
+                  : { ...prev, to: newValue }
+              )
+            }
+          />
+        ))}
       </div>
     </LocalizationProvider>
   );
