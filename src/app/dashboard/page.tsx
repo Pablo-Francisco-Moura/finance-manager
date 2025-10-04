@@ -20,12 +20,13 @@ export default function Dashboard() {
         flex: 1,
         margin: "12px",
         display: "flex",
+        padding: "12px",
         overflow: "auto",
         alignItems: "center",
         borderRadius: "10px",
         flexDirection: "column",
         justifyContent: "center",
-        border: "1px solid red",
+        backgroundColor: "#cbd1d6",
       }}
     >
       <Header />
@@ -38,7 +39,6 @@ export default function Dashboard() {
           height: "100%",
           display: "flex",
           overflow: "auto",
-          border: "1px solid red",
         }}
       >
         <FinancialSummary />

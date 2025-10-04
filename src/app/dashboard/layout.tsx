@@ -13,6 +13,7 @@ export default function DashboardLayout({
         display: "flex",
         overflow: "hidden",
         flexDirection: "column",
+        backgroundColor: "#f5f5f5",
       }}
     >
       <TopAppBar />

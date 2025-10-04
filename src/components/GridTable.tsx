@@ -45,6 +45,7 @@ export function GridTable() {
       sx={{
         display: "flex",
         padding: "12px",
+        borderRadius: "10px",
         flexDirection: "column",
       }}
     >
