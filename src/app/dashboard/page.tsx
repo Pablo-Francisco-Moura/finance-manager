@@ -4,9 +4,13 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { GridTable } from "@/components/GridTable";
 import { FinancialSummary } from "@/components/FinancialSummary";
+import { useEffect, useState } from "react";
 
 export default function Dashboard() {
   const router = useRouter();
+
+  const [openFilters, setOpenFilters] = useState(false);
+
   useEffect(() => {
     const isLoggedIn = localStorage.getItem("isLoggedIn");
     if (!isLoggedIn) {
@@ -29,7 +33,9 @@ export default function Dashboard() {
         backgroundColor: "#cbd1d6",
       }}
     >
-      <Header />
+      <Header openFilters={openFilters} setOpenFilters={setOpenFilters} />
+
+      <Filters open={openFilters} onClose={() => setOpenFilters(false)} />
 
       <div
         style={{
