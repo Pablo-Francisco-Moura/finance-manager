@@ -1,8 +1,9 @@
 import { Typography } from "@mui/material";
 import { getSummary } from "@/utils/getSummary";
-import { TRANSACTIONS } from "@/constants/dashboard";
+import { useDateStore } from "@/store/dateStore";
+import { TRANSACTIONS_DATA } from "@/constants/dashboard";
+import { useEffect, useState } from "react";
 import { formatCurrencyFromCents } from "@/utils/formatCurrencyFromCents";
-import React from "react";
 import styled from "styled-components";
 
 const Card = styled.div<{ bg: string }>`
@@ -30,7 +31,11 @@ const Value = styled.div`
 `;
 
 export function FinancialSummary() {
-  const summary = getSummary(TRANSACTIONS);
+  const { fromDate, toDate } = useDateStore();
+
+  const [transactions, setTransactions] = useState(TRANSACTIONS_DATA);
+
+  const summary = getSummary(transactions);
 
   const cards = [
     {
@@ -38,7 +43,7 @@ export function FinancialSummary() {
       title: "Revenues",
       value: formatCurrencyFromCents(
         summary.revenues,
-        TRANSACTIONS[0]?.currency
+        TRANSACTIONS_DATA[0]?.currency
       ),
       bg: "#2e7d32",
     },
@@ -47,7 +52,7 @@ export function FinancialSummary() {
       title: "Expenses",
       value: formatCurrencyFromCents(
         summary.expenses,
-        TRANSACTIONS[0]?.currency
+        TRANSACTIONS_DATA[0]?.currency
       ),
       bg: "#c62828",
     },
@@ -56,7 +61,7 @@ export function FinancialSummary() {
       title: "Pending",
       value: formatCurrencyFromCents(
         summary.pending,
-        TRANSACTIONS[0]?.currency
+        TRANSACTIONS_DATA[0]?.currency
       ),
       bg: "#f9a825",
     },
@@ -65,11 +70,27 @@ export function FinancialSummary() {
       title: "Total Balance",
       value: formatCurrencyFromCents(
         summary.totalBalance,
-        TRANSACTIONS[0]?.currency
+        TRANSACTIONS_DATA[0]?.currency
       ),
       bg: "#1565c0",
     },
   ];
+
+  useEffect(() => {
+    let filteredTransactions = [...TRANSACTIONS_DATA];
+
+    if (fromDate) {
+      const from = new Date(fromDate).getTime();
+      filteredTransactions = filteredTransactions.filter((t) => t.date >= from);
+    }
+
+    if (toDate) {
+      const to = new Date(toDate).getTime();
+      filteredTransactions = filteredTransactions.filter((t) => t.date <= to);
+    }
+
+    setTransactions(filteredTransactions);
+  }, [fromDate, toDate]);
 
   return (
     <div
