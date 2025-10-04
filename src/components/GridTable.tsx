@@ -11,8 +11,8 @@ import {
 import {
   TABLE_COLUMNS,
   INITIAL_SEARCH_VALUES,
-  FORMATTED_TRANSACTIONS,
   ROWS_PER_PAGE_OPTIONS,
+  FORMATTED_TRANSACTIONS,
 } from "@/constants/dashboard";
 import { Search } from "@/components/Search";
 import { getColumnValue } from "@/utils/getColumnValue";
