@@ -46,7 +46,7 @@ export function Nav() {
           key={nav}
           onClick={() => setSubRoute(nav)}
         >
-          {nav}
+          {`Financial ${nav}`}
         </Button>
       ))}
     </div>
