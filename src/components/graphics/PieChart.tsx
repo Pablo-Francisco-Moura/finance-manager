@@ -21,6 +21,7 @@ export function PieChart({ transactions, containerWidth }: Props) {
     title: {
       text: `Distribution of Transaction Types (points: ${transactions.length})`,
     },
+    credits: { enabled: false },
     series: [
       {
         name: "Transactions",

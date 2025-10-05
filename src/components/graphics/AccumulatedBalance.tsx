@@ -24,6 +24,7 @@ export function AccumulatedBalance({ transactions, containerWidth }: Props) {
     title: {
       text: `Balance Accumulated Over Time (points: ${transactions.length})`,
     },
+    credits: { enabled: false },
     xAxis: {
       type: "datetime",
       title: { text: "Date" },

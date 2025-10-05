@@ -40,6 +40,7 @@ export function Scatterplot({ transactions, containerWidth }: Props) {
     title: {
       text: `Individual Transactions (max points: ${MAX_POINTS} - points: ${filteredTransactions.length})`,
     },
+    credits: { enabled: false },
     xAxis: {
       title: { text: "Date" },
       type: "datetime",
