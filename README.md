@@ -27,3 +27,10 @@ docker-compose up --build
 > **Observação:**  
 > Certifique-se de que a porta 3001 está livre em sua máquina.  
 > Para parar o container, utilize `Ctrl+C` ou rode `docker-compose down`.
+
+## Login
+
+Para acessar o sistema, utilize as credenciais abaixo:
+
+- **User:** admin
+- **Password:** 123
