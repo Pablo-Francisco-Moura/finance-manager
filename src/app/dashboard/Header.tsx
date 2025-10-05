@@ -64,7 +64,7 @@ export function Header({ openFilters, setOpenFilters }: Props) {
       });
     }
 
-    if (orderBy) {
+    if (orderBy && orderBy.column != "") {
       updatedHasFilters.push({
         filter: "orderBy",
         value: `${orderBy.column}: ${

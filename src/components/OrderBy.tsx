@@ -20,7 +20,18 @@ export function OrderBy() {
         alignItems: "center",
       }}
     >
-      <FormControl fullWidth>
+      <FormControl
+        sx={{
+          ".MuiFormLabel-root": {
+            color: orderBy?.column ? "primary.main" : undefined,
+          },
+          ".MuiOutlinedInput-notchedOutline": {
+            borderColor: orderBy?.column ? "primary.main" : undefined,
+            borderWidth: orderBy?.column ? 2 : undefined,
+          },
+        }}
+        fullWidth
+      >
         <InputLabel id="order-by-select-label">{"Order By"}</InputLabel>
         <Select
           sx={{ flex: 1 }}

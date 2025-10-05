@@ -47,7 +47,7 @@ export const FILTERS = [
   { name: "Date", component: Dates },
   { name: "Transaction Types", component: TransactionTypes },
   {
-    name: "orderBy",
+    name: "Order By",
     component: OrderBy,
   },
 ] as const;

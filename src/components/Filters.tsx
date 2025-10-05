@@ -9,7 +9,7 @@ interface Props {
 }
 
 export function Filters({ open, onClose }: Props) {
-  const { fromDate, toDate, noTransactionTypes } = useFilterStore();
+  const { fromDate, toDate, noTransactionTypes, orderBy } = useFilterStore();
 
   const getBorderColorByFilter = (filterName: string) => {
     switch (filterName) {
@@ -19,6 +19,8 @@ export function Filters({ open, onClose }: Props) {
         return noTransactionTypes && noTransactionTypes.length > 0
           ? "primary.main"
           : undefined;
+      case "Order By":
+        return orderBy ? "primary.main" : undefined;
       default:
         return undefined;
     }
@@ -32,6 +34,8 @@ export function Filters({ open, onClose }: Props) {
         return noTransactionTypes && noTransactionTypes.length > 0
           ? "primary.main"
           : "text.primary";
+      case "Order By":
+        return orderBy ? "primary.main" : "text.primary";
       default:
         return "text.primary";
     }
