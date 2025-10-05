@@ -4,7 +4,7 @@ import {
   TABLE_COLUMNS_TO_SORT,
 } from "@/constants/dashboard";
 import { Nav } from "./Nav";
-import { Graphics } from "@/components/Graphics";
+import { Graphics } from "@/components/graphics";
 import { GridTable } from "@/components/GridTable";
 import { useNavStore } from "@/store/navStore";
 import { useFilterStore } from "@/store/filterStore";
@@ -124,7 +124,7 @@ export function Content() {
             setValueSearch={setValueSearch}
           />
         ) : subRoute === "graphic" ? (
-          <Graphics />
+          <Graphics transactions={transactions} />
         ) : (
           <div
             style={{
