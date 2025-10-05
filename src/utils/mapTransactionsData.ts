@@ -1,12 +1,12 @@
 import { FORMAT_DATE } from "@/constants/dashboard";
-import { TypeTransaction } from "@/types/dashoard";
+import { TypeRawTransaction, TypeTransaction } from "@/types/dashoard";
 import { formatAmountFromCents, formatAmountToCents } from "./formatAmount";
 import dayjs from "dayjs";
 
 export const mapTransactionsData = (
-  transactions: TypeTransaction[]
+  transactions: TypeRawTransaction[]
 ): TypeTransaction[] => {
-  return transactions
+  const mappedTransactions: TypeTransaction[] = transactions
     .slice()
     .sort((a, b) => a.date - b.date)
     .map((transaction) => {
@@ -17,4 +17,6 @@ export const mapTransactionsData = (
         formattedAmount: formatAmountFromCents(Number(transaction.amount)),
       };
     });
+
+  return mappedTransactions;
 };

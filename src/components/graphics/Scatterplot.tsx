@@ -15,7 +15,7 @@ export function Scatterplot({
   transactions,
   containerWidth,
 }: Props) {
-  const chartRef = useRef<any>(null);
+  const chartRef = useRef<HighchartsReact.RefObject | null>(null);
 
   const MAX_POINTS = 1000;
 
@@ -42,35 +42,28 @@ export function Scatterplot({
       title: { text: "Date" },
       type: "datetime",
       labels: {
-        formatter: function (this: any) {
-          const date = new Date(this.value);
+        formatter: function (
+          this: Highcharts.AxisLabelsFormatterContextObject
+        ) {
+          const date = new Date(this.value as number);
           const day = String(date.getDate()).padStart(2, "0");
           const month = String(date.getMonth() + 1).padStart(2, "0");
           const year = String(date.getFullYear()).slice(-2);
-          // If it is the first of the year or year has changed, show DD/MM/YY.
-          if (
-            this.isFirst ||
-            (this.axis.tickPositions &&
-              date.getFullYear() !==
-                new Date(
-                  this.axis.tickPositions[this.tickPos - 1]
-                ).getFullYear())
-          ) {
+          if (this.isFirst) {
             return `${day}/${month}/${year}`;
           }
-          // Otherwise, just DD/MM.
           return `${day}/${month}`;
         },
       },
     },
     yAxis: { title: { text: "Value R$" } },
     tooltip: {
-      formatter: function (this: any) {
-        const date = new Date(this.x);
+      formatter: function (this: Highcharts.Point) {
+        const date = new Date(this.x as number);
         const month = String(date.getMonth() + 1).padStart(2, "0");
         const day = String(date.getDate()).padStart(2, "0");
         const year = String(date.getFullYear()).slice(-2);
-        const value = this.y.toLocaleString("en-US", {
+        const value = (this.y as number).toLocaleString("en-US", {
           minimumFractionDigits: 2,
         });
         return `<b>Date:</b> ${month}/${day}/${year}<br/><b>Value:</b> R$ ${value}`;

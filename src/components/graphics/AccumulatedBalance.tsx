@@ -15,7 +15,7 @@ export function AccumulatedBalance({
   transactions,
   containerWidth,
 }: Props) {
-  const chartRef = useRef<any>(null);
+  const chartRef = useRef<HighchartsReact.RefObject | null>(null);
 
   // Sort by date to ensure temporal integrity.
   const sortedTransactions = transactions
@@ -46,19 +46,14 @@ export function AccumulatedBalance({
       type: "datetime",
       title: { text: "Date" },
       labels: {
-        formatter: function (this: any) {
-          const date = new Date(this.value);
+        formatter: function (
+          this: Highcharts.AxisLabelsFormatterContextObject
+        ) {
+          const date = new Date(this.value as number);
           const month = String(date.getMonth() + 1).padStart(2, "0");
           const day = String(date.getDate()).padStart(2, "0");
           const year = String(date.getFullYear()).slice(-2);
-          if (
-            this.isFirst ||
-            (this.axis.tickPositions &&
-              date.getFullYear() !==
-                new Date(
-                  this.axis.tickPositions[this.tickPos - 1]
-                ).getFullYear())
-          ) {
+          if (this.isFirst) {
             return `${day}/${month}/${year}`;
           }
           return `${day}/${month}`;
@@ -69,12 +64,12 @@ export function AccumulatedBalance({
       title: { text: "Accumulated Balance R$" },
     },
     tooltip: {
-      formatter: function (this: any) {
-        const date = new Date(this.x);
+      formatter: function (this: Highcharts.Point) {
+        const date = new Date(this.x as number);
         const month = String(date.getMonth() + 1).padStart(2, "0");
         const day = String(date.getDate()).padStart(2, "0");
         const year = String(date.getFullYear()).slice(-2);
-        const value = this.y.toLocaleString("pt-BR", {
+        const value = (this.y as number).toLocaleString("pt-BR", {
           minimumFractionDigits: 2,
         });
         return `<b>Date:</b> ${day}/${month}/${year}<br/><b>Balance:</b> ${value}`;

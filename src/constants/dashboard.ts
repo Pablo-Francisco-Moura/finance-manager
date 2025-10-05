@@ -1,6 +1,6 @@
 import {
   TypeTableColumn,
-  TypeTransaction,
+  TypeRawTransaction,
   TypeTableColumnToSort,
 } from "@/types/dashoard";
 import { Dates } from "@/components/Dates";
@@ -14,7 +14,7 @@ import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 export const FORMAT_DATE = "DD/MM/YYYY";
 
 export const TRANSACTIONS_DATA = mapTransactionsData(
-  transactionsData as TypeTransaction[]
+  transactionsData as TypeRawTransaction[]
 );
 
 export const TABLE_COLUMNS: TypeTableColumn[] = [
