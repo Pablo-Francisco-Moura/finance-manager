@@ -3,19 +3,59 @@ import { PieChart } from "./PieChart";
 import { Scatterplot } from "./Scatterplot";
 import { TypeTransaction } from "@/types/dashoard";
 import { AccumulatedBalance } from "./AccumulatedBalance";
+import { useEffect, useRef, useState } from "react";
 
 interface Props {
   transactions: TypeTransaction[];
 }
 
 export function Graphics({ transactions }: Props) {
+  const containerRef = useRef<HTMLDivElement>(null);
+
   const filteredTransactions = transactions.slice(0, 10);
 
+  const [containerWidth, setContainerWidth] = useState<number>(0);
+
+  const updateChartSize = () => {
+    if (containerRef.current) {
+      const { offsetWidth } = containerRef?.current;
+      setContainerWidth(offsetWidth);
+    }
+  };
+
+  useEffect(() => {
+    const handleResize = () => {
+      updateChartSize();
+    };
+
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, [containerRef?.current?.offsetWidth, updateChartSize]);
+
   return (
-    <Box display="flex" flexDirection="column" gap={4}>
-      <AccumulatedBalance transactions={filteredTransactions} />
-      <Scatterplot transactions={filteredTransactions} />
-      <PieChart transactions={filteredTransactions} />
+    <Box
+      ref={containerRef}
+      sx={{
+        gap: "12px",
+        flex: 1,
+        display: "flex",
+        overflow: "auto",
+        flexDirection: "column",
+      }}
+    >
+      <AccumulatedBalance
+        transactions={filteredTransactions}
+        containerWidth={containerWidth}
+      />
+      <Scatterplot
+        transactions={filteredTransactions}
+        containerWidth={containerWidth}
+      />
+      <PieChart
+        transactions={filteredTransactions}
+        containerWidth={containerWidth}
+      />
     </Box>
   );
 }

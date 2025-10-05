@@ -66,11 +66,11 @@ export function FinancialSummary({ transactions }: Props) {
     <div
       style={{
         gap: "12px",
-        width: "250px",
         height: "100%",
         display: "flex",
         padding: "12px",
-        minWidth: "200px",
+        minWidth: "250px",
+        maxWidth: "250px",
         overflowY: "auto",
         borderRadius: "10px",
         flexDirection: "column",

@@ -1,13 +1,13 @@
-import { Box, Typography } from "@mui/material";
 import { TypeTransaction } from "@/types/dashoard";
-import HighchartsReact from "highcharts-react-official";
 import Highcharts from "highcharts";
+import HighchartsReact from "highcharts-react-official";
 
 interface Props {
   transactions: TypeTransaction[];
+  containerWidth: number;
 }
 
-export function AccumulatedBalance({ transactions }: Props) {
+export function AccumulatedBalance({ transactions, containerWidth }: Props) {
   const sorted = transactions.slice().sort((a, b) => a.date - b.date);
 
   // Calculates accumulated balance
@@ -71,5 +71,14 @@ export function AccumulatedBalance({ transactions }: Props) {
     ],
   };
 
-  return <HighchartsReact highcharts={Highcharts} options={options} />;
+  return (
+    <HighchartsReact
+      key={`accumulatedBalance-${containerWidth}`}
+      options={options}
+      highcharts={Highcharts}
+      containerProps={{
+        style: { minHeight: "400px", borderRadius: "4px" },
+      }}
+    />
+  );
 }

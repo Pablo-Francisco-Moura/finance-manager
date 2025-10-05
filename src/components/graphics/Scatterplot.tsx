@@ -4,9 +4,10 @@ import HighchartsReact from "highcharts-react-official";
 
 interface Props {
   transactions: TypeTransaction[];
+  containerWidth: number;
 }
 
-export function Scatterplot({ transactions }: Props) {
+export function Scatterplot({ transactions, containerWidth }: Props) {
   const MAX_POINTS = 1000;
   const filteredTransactions = transactions.slice(0, MAX_POINTS);
 
@@ -72,5 +73,14 @@ export function Scatterplot({ transactions }: Props) {
     ],
   };
 
-  return <HighchartsReact highcharts={Highcharts} options={options} />;
+  return (
+    <HighchartsReact
+      key={`scatterplot-${containerWidth}`}
+      highcharts={Highcharts}
+      options={options}
+      containerProps={{
+        style: { minHeight: "400px", borderRadius: "4px" },
+      }}
+    />
+  );
 }

@@ -4,10 +4,11 @@ import HighchartsReact from "highcharts-react-official";
 
 interface Props {
   transactions: TypeTransaction[];
+  containerWidth: number;
 }
 
-export function PieChart({ transactions }: Props) {
-  // Pie chart: distribution of transaction types.
+export function PieChart({ transactions, containerWidth }: Props) {
+  // Pie chart: Distribution of transaction types.
   const totalRevenues = transactions.filter(
     (t) => t.transaction_type === "deposit"
   ).length;
@@ -32,5 +33,14 @@ export function PieChart({ transactions }: Props) {
     ],
   };
 
-  return <HighchartsReact highcharts={Highcharts} options={options} />;
+  return (
+    <HighchartsReact
+      key={`pieChart-${containerWidth}`}
+      options={options}
+      highcharts={Highcharts}
+      containerProps={{
+        style: { minHeight: "400px", borderRadius: "4px" },
+      }}
+    />
+  );
 }
