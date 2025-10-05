@@ -120,16 +120,20 @@ export function GridTable() {
         flexDirection: "column",
       }}
     >
-      <Table>
+      <Table
+        sx={{
+          overflowY: "auto",
+        }}
+      >
         <TableHead>
           <TableRow>
             {TABLE_COLUMNS.map((column) => (
               <TableCell key={`${column.label}-header`}>
                 <div
                   style={{
+                    gap: "12px",
                     display: "flex",
                     alignItems: "center",
-                    gap: "12px",
                   }}
                 >
                   <span>{column.label}</span>
@@ -211,8 +215,11 @@ export function GridTable() {
           ))}
         </TableBody>
       </Table>
+
       <TablePagination
         sx={{
+          minHeight: "60px",
+          maxHeight: "60px",
           marginTop: "auto",
         }}
         page={page}
