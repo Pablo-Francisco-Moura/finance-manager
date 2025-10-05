@@ -1,4 +1,4 @@
-import { Dates } from "./Dates";
+import { FILTERS } from "@/constants/dashboard";
 import { Modal, Box, Typography, IconButton } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 
@@ -34,10 +34,11 @@ export function Filters({ open, onClose }: Props) {
       >
         <Box
           sx={{
-            display: "flex",
-            justifyContent: "space-between",
             flex: 1,
             width: "100%",
+            display: "flex",
+            justifyContent: "space-between",
+            borderBottom: "1px solid #ccc",
           }}
         >
           <Typography color="textPrimary" variant="h5" component="h2">
@@ -47,8 +48,29 @@ export function Filters({ open, onClose }: Props) {
             <CloseIcon />
           </IconButton>
         </Box>
-        <Box>
-          <Dates />
+        <Box
+          sx={{
+            gap: "12px",
+            display: "flex",
+            flexDirection: "column",
+          }}
+        >
+          {FILTERS.map((filter) => (
+            <Box
+              key={filter.name}
+              sx={{
+                gap: "12px",
+                border: "1px solid #ccc",
+                display: "flex",
+                padding: "12px",
+                flexDirection: "column",
+                borderRadius: "10px",
+              }}
+            >
+              <Typography color="textPrimary">{filter.name}</Typography>
+              {<filter.component />}
+            </Box>
+          ))}
         </Box>
       </Box>
     </Modal>

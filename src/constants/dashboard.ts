@@ -1,3 +1,5 @@
+import { Dates } from "@/components/Dates";
+import { TransactionTypes } from "@/components/TransactionTypes";
 import { mapTransactionsData } from "@/utils/mapTransactionsData";
 import { TypeTableColumn, TypeTransaction } from "@/types/dashoard";
 import transactionsData from "@/json/transactions.json";
@@ -31,3 +33,8 @@ export const INITIAL_SEARCH_VALUES = {
 export const ROWS_PER_PAGE_OPTIONS = [5, 10, 25, 50] as const;
 
 export const DATE_KEYS = ["from", "to"] as const;
+
+export const FILTERS = [
+  { name: "Date", component: Dates },
+  { name: "Transaction Types", component: TransactionTypes },
+] as const;
