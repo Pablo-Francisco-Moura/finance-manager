@@ -3,7 +3,7 @@ import { Scatterplot } from "./Scatterplot";
 import { LIMIT_OPTIONS } from "@/constants/dashboard";
 import { TypeTransaction } from "@/types/dashoard";
 import { AccumulatedBalance } from "./AccumulatedBalance";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import { Box, FormControl, InputLabel, MenuItem, Select } from "@mui/material";
 
 interface Props {
@@ -22,12 +22,12 @@ export function Graphics({ transactions }: Props) {
   });
   const [containerWidth, setContainerWidth] = useState<number>(0);
 
-  const updateChartSize = () => {
+  const updateChartSize = useCallback(() => {
     if (containerRef.current) {
-      const { offsetWidth } = containerRef?.current;
+      const { offsetWidth } = containerRef.current;
       setContainerWidth(offsetWidth);
     }
-  };
+  }, [containerRef]);
 
   useEffect(() => {
     const handleResize = () => {
@@ -37,7 +37,7 @@ export function Graphics({ transactions }: Props) {
     handleResize();
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
-  }, [containerRef?.current?.offsetWidth, updateChartSize]);
+  }, [updateChartSize]);
 
   useEffect(() => {
     localStorage.setItem("limitPoints", String(limitPoints));
