@@ -85,7 +85,7 @@ export function AccumulatedBalance({ transactions, containerWidth }: Props) {
       immutable={true}
       highcharts={Highcharts}
       containerProps={{
-        style: { minHeight: "400px", borderRadius: "8px" },
+        style: { minHeight: "450px", maxHeight: "35vh", borderRadius: "8px" },
       }}
     />
   );
