@@ -28,12 +28,19 @@ export function GridTable() {
   const { fromDate, toDate, noTransactionTypes } = useFilterStore();
 
   const [page, setPage] = useState(0);
-  const [orderBy, setOrderBy] = useState<TypeOrderBy>();
+  const [orderBy, setOrderByState] = useState<TypeOrderBy | undefined>(
+    undefined
+  );
   const [valueSearch, setValueSearch] = useState<TypeValueSearch>(
     INITIAL_SEARCH_VALUES
   );
   const [rowsPerPage, setRowsPerPage] = useState<TypeRowsPerPage>(10);
   const [transactions, setTransactions] = useState(TRANSACTIONS_DATA);
+
+  const setOrderBy = (order: TypeOrderBy) => {
+    setOrderByState(order);
+    localStorage.setItem("orderBy", JSON.stringify(order));
+  };
 
   const applyFilters = () => {
     let filteredTransactions = [...TRANSACTIONS_DATA];
@@ -99,6 +106,15 @@ export function GridTable() {
 
     setTransactions(filteredTransactions);
   };
+
+  useEffect(() => {
+    const storedOrderBy = localStorage.getItem("orderBy");
+    if (storedOrderBy) {
+      try {
+        setOrderByState(JSON.parse(storedOrderBy));
+      } catch {}
+    }
+  }, []);
 
   useEffect(() => {
     applyFilters();
