@@ -1,6 +1,6 @@
 import { Typography } from "@mui/material";
 import { getSummary } from "@/utils/getSummary";
-import { useDateStore } from "@/store/filterStore";
+import { useFilterStore } from "@/store/filterStore";
 import { TRANSACTIONS_DATA } from "@/constants/dashboard";
 import { useEffect, useState } from "react";
 import { formatCurrencyFromCents } from "@/utils/formatCurrencyFromCents";
@@ -31,7 +31,7 @@ const Value = styled.div`
 `;
 
 export function FinancialSummary() {
-  const { fromDate, toDate } = useDateStore();
+  const { fromDate, toDate } = useFilterStore();
 
   const [transactions, setTransactions] = useState(TRANSACTIONS_DATA);
 
