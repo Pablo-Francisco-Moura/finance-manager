@@ -1,4 +1,4 @@
-import { useDateStore } from "@/store/dateStore";
+import { useFilterStore } from "@/store/filterStore";
 import { useEffect, useState } from "react";
 import { Box, Button, Icon, IconButton, Typography } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
@@ -13,7 +13,7 @@ interface Props {
 }
 
 export function Header({ openFilters, setOpenFilters }: Props) {
-  const { fromDate, toDate, loadDates, setDates } = useDateStore();
+  const { fromDate, toDate, loadDates, setDates } = useFilterStore();
 
   const [hasFilters, setHasFilters] = useState<TypeHasFilter[]>([]);
 

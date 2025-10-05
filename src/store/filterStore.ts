@@ -1,13 +1,13 @@
 import { create } from "zustand";
 
-interface DateState {
+interface FilterState {
   fromDate: string | null;
   toDate: string | null;
   setDates: (from: string | null, to: string | null) => void;
   loadDates: () => void;
 }
 
-export const useDateStore = create<DateState>((set) => ({
+export const useFilterStore = create<FilterState>((set) => ({
   fromDate: null,
   toDate: null,
   setDates: (from, to) => {

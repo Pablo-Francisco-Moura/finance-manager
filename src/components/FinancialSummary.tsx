@@ -1,6 +1,6 @@
 import { Typography } from "@mui/material";
 import { getSummary } from "@/utils/getSummary";
-import { useDateStore } from "@/store/dateStore";
+import { useDateStore } from "@/store/filterStore";
 import { TRANSACTIONS_DATA } from "@/constants/dashboard";
 import { useEffect, useState } from "react";
 import { formatCurrencyFromCents } from "@/utils/formatCurrencyFromCents";

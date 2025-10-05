@@ -2,14 +2,14 @@ import { useEffect } from "react";
 import { DATE_KEYS } from "@/constants/dashboard";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { useDateStore } from "@/store/dateStore";
+import { useFilterStore } from "@/store/filterStore";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import dayjs from "dayjs";
 import CloseIcon from "@mui/icons-material/Close";
 import IconButton from "@mui/material/IconButton";
 
 export function Dates() {
-  const { fromDate, toDate, setDates, loadDates } = useDateStore();
+  const { fromDate, toDate, setDates, loadDates } = useFilterStore();
 
   useEffect(() => {
     loadDates();

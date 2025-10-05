@@ -15,14 +15,14 @@ import {
   ROWS_PER_PAGE_OPTIONS,
 } from "@/constants/dashboard";
 import { Search } from "@/components/Search";
-import { useDateStore } from "@/store/dateStore";
+import { useFilterStore } from "@/store/filterStore";
 import { getColumnValue } from "@/utils/getColumnValue";
 import { TypeValueSearch } from "@/types/search";
 import { TypeRowsPerPage } from "@/types/dashoard";
 import { useEffect, useState } from "react";
 
 export function GridTable() {
-  const { fromDate, toDate } = useDateStore();
+  const { fromDate, toDate } = useFilterStore();
 
   const [page, setPage] = useState(0);
   const [valueSearch, setValueSearch] = useState<TypeValueSearch>(
