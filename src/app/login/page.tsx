@@ -43,9 +43,12 @@ export default function Login() {
         alignItems: "center",
         flexDirection: "column",
         justifyContent: "center",
+        backgroundColor: "#f0f2f5",
       }}
     >
-      <Typography variant="h4">Login</Typography>
+      <Typography color="primary" variant="h4">
+        Login
+      </Typography>
 
       <form
         style={{

@@ -3,13 +3,13 @@ import { ROWS_PER_PAGE_OPTIONS } from "@/constants/dashboard";
 export type TypeTransaction = {
   date: number;
   state: string;
-  amount: string;
+  amount: number;
   account: string;
   industry: string;
   currency: string;
   formattedDate: string;
   formattedAmount: string;
-  transaction_type: "deposit" | "withdraw";
+  transaction_type: string;
 };
 
 export type TypeTableColumn = {
@@ -35,4 +35,14 @@ export type TypeOrder = "ascending" | "descending";
 export type TypeOrderBy = {
   order: TypeOrder;
   column: string;
+};
+
+export type TypeRawTransaction = {
+  date: number;
+  state: string;
+  amount: string;
+  account: string;
+  industry: string;
+  currency: string;
+  transaction_type: string;
 };
