@@ -8,7 +8,7 @@ interface FilterState {
   noTransactionTypes: string[];
 
   setDates: (from: string | null, to: string | null) => void;
-  setOrderBy: (order: TypeOrderBy) => void;
+  setOrderBy: (order: TypeOrderBy | undefined) => void;
   loadFilters: () => void;
   setNoTransactionTypes: (types: string[]) => void;
 }

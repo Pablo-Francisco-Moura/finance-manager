@@ -15,8 +15,10 @@ interface Props {
 export function Header({ openFilters, setOpenFilters }: Props) {
   const {
     toDate,
+    orderBy,
     setDates,
     fromDate,
+    setOrderBy,
     loadFilters,
     noTransactionTypes,
     setNoTransactionTypes,
@@ -34,7 +36,7 @@ export function Header({ openFilters, setOpenFilters }: Props) {
     if (fromDate) {
       updatedHasFilters.push({
         filter: "from",
-        value: dayjs(fromDate).format(FORMAT_DATE),
+        value: `From: ${dayjs(fromDate).format(FORMAT_DATE)}`,
         remover: () => setDates(null, toDate),
       });
     } else {
@@ -44,7 +46,7 @@ export function Header({ openFilters, setOpenFilters }: Props) {
     if (toDate) {
       updatedHasFilters.push({
         filter: "to",
-        value: dayjs(toDate).format(FORMAT_DATE),
+        value: `To: ${dayjs(toDate).format(FORMAT_DATE)}`,
         remover: () => setDates(fromDate, null),
       });
     } else {
@@ -62,8 +64,18 @@ export function Header({ openFilters, setOpenFilters }: Props) {
       });
     }
 
+    if (orderBy) {
+      updatedHasFilters.push({
+        filter: "orderBy",
+        value: `${orderBy.column}: ${
+          orderBy.order.charAt(0).toUpperCase() + orderBy.order.slice(1)
+        }`,
+        remover: () => setOrderBy(undefined),
+      });
+    }
+
     setHasFilters(updatedHasFilters);
-  }, [fromDate, toDate, noTransactionTypes]);
+  }, [fromDate, toDate, orderBy, noTransactionTypes]);
 
   return (
     <Box
