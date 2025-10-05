@@ -1,9 +1,9 @@
 import { useEffect } from "react";
-import { DATE_KEYS } from "@/constants/dashboard";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { useFilterStore } from "@/store/filterStore";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { DATE_KEYS, FORMAT_DATE } from "@/constants/dashboard";
 import dayjs from "dayjs";
 import CloseIcon from "@mui/icons-material/Close";
 import IconButton from "@mui/material/IconButton";
@@ -46,6 +46,7 @@ export function Dates() {
             }}
             label={date === "from" ? "From" : "To"}
             value={date === "from" ? dates.from : dates.to}
+            format={FORMAT_DATE}
             onChange={(newValue) => {
               const isoValue = newValue ? newValue.toISOString() : null;
               if (date === "from") {
@@ -80,7 +81,7 @@ export function Dates() {
                         }
                       }}
                     >
-                      <CloseIcon fontSize="small" />
+                      <CloseIcon color="error" fontSize="small" />
                     </IconButton>
                   ) : null,
                 },
