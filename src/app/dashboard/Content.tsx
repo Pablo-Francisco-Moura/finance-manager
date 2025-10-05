@@ -7,7 +7,7 @@ import { GridTable } from "@/components/GridTable";
 import { useFilterStore } from "@/store/filterStore";
 import { TypeValueSearch } from "@/types/search";
 import { FinancialSummary } from "@/components/FinancialSummary";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 export function Content() {
   const { orderBy, fromDate, toDate, noTransactionTypes } = useFilterStore();
@@ -18,7 +18,7 @@ export function Content() {
   );
   const [transactions, setTransactions] = useState(TRANSACTIONS_DATA);
 
-  const applyFilters = () => {
+  const applyFilters = useCallback(() => {
     let filteredTransactions = [...TRANSACTIONS_DATA];
 
     // Filter by from date.
@@ -81,12 +81,12 @@ export function Content() {
     }
 
     setTransactions(filteredTransactions);
-  };
+  }, [fromDate, toDate, noTransactionTypes, orderBy, valueSearch]);
 
   useEffect(() => {
     applyFilters();
     setPage(0);
-  }, [fromDate, toDate, valueSearch, noTransactionTypes, orderBy]);
+  }, [applyFilters]);
 
   return (
     <div

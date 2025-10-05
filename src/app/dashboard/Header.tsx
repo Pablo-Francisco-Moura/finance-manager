@@ -76,7 +76,15 @@ export function Header({ openFilters, setOpenFilters }: Props) {
     }
 
     setHasFilters(updatedHasFilters);
-  }, [fromDate, toDate, orderBy, noTransactionTypes]);
+  }, [
+    toDate,
+    orderBy,
+    fromDate,
+    setDates,
+    setOrderBy,
+    noTransactionTypes,
+    setNoTransactionTypes,
+  ]);
 
   return (
     <Box
