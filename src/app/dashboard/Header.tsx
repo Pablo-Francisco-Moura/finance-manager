@@ -1,4 +1,5 @@
 import { FORMAT_DATE } from "@/constants/dashboard";
+import { ResetFilters } from "@/components/ResetFilters";
 import { TypeHasFilter } from "@/types/dashoard";
 import { useFilterStore } from "@/store/filterStore";
 import { useEffect, useState } from "react";
@@ -112,17 +113,21 @@ export function Header({ openFilters, setOpenFilters }: Props) {
           </Box>
         ))}
       </Box>
-      <Button
-        variant="contained"
-        endIcon={
-          <Icon>
-            <FilterListIcon />
-          </Icon>
-        }
-        onClick={() => setOpenFilters(!openFilters)}
-      >
-        Filters
-      </Button>
+      <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+        <ResetFilters />
+
+        <Button
+          variant="contained"
+          endIcon={
+            <Icon>
+              <FilterListIcon />
+            </Icon>
+          }
+          onClick={() => setOpenFilters(!openFilters)}
+        >
+          Filters
+        </Button>
+      </div>
     </Box>
   );
 }

@@ -1,4 +1,5 @@
 import { FILTERS } from "@/constants/dashboard";
+import { ResetFilters } from "./ResetFilters";
 import { useFilterStore } from "@/store/filterStore";
 import { Modal, Box, Typography, IconButton } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
@@ -70,16 +71,21 @@ export function Filters({ open, onClose }: Props) {
             flex: 1,
             width: "100%",
             display: "flex",
-            justifyContent: "space-between",
             borderBottom: "1px solid #ccc",
+            paddingBottom: "8px",
+            justifyContent: "space-between",
           }}
         >
           <Typography color="textPrimary" variant="h5" component="h2">
             Filter Options
           </Typography>
-          <IconButton color="error" onClick={onClose}>
-            <CloseIcon />
-          </IconButton>
+
+          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+            <ResetFilters />
+            <IconButton color="error" onClick={onClose}>
+              <CloseIcon />
+            </IconButton>
+          </div>
         </Box>
         <Box
           sx={{
