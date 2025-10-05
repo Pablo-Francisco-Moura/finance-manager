@@ -1,4 +1,5 @@
 import { FILTERS } from "@/constants/dashboard";
+import { useFilterStore } from "@/store/filterStore";
 import { Modal, Box, Typography, IconButton } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 
@@ -8,6 +9,34 @@ interface Props {
 }
 
 export function Filters({ open, onClose }: Props) {
+  const { fromDate, toDate, noTransactionTypes } = useFilterStore();
+
+  const getBorderColorByFilter = (filterName: string) => {
+    switch (filterName) {
+      case "Date":
+        return fromDate || toDate ? "primary.main" : undefined;
+      case "Transaction Types":
+        return noTransactionTypes && noTransactionTypes.length > 0
+          ? "primary.main"
+          : undefined;
+      default:
+        return undefined;
+    }
+  };
+
+  const getColorFilterName = (filterName: string) => {
+    switch (filterName) {
+      case "Date":
+        return fromDate || toDate ? "primary.main" : "text.primary";
+      case "Transaction Types":
+        return noTransactionTypes && noTransactionTypes.length > 0
+          ? "primary.main"
+          : "text.primary";
+      default:
+        return "text.primary";
+    }
+  };
+
   return (
     <Modal open={open} onClose={onClose}>
       <Box
@@ -60,14 +89,18 @@ export function Filters({ open, onClose }: Props) {
               key={filter.name}
               sx={{
                 gap: "12px",
-                border: "1px solid #ccc",
                 display: "flex",
                 padding: "12px",
-                flexDirection: "column",
+                borderWidth: "1px",
+                borderColor: getBorderColorByFilter(filter.name),
+                borderStyle: "solid",
                 borderRadius: "10px",
+                flexDirection: "column",
               }}
             >
-              <Typography color="textPrimary">{filter.name}</Typography>
+              <Typography color={getColorFilterName(filter.name)}>
+                {filter.name}
+              </Typography>
               {<filter.component />}
             </Box>
           ))}
