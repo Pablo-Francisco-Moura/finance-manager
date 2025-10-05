@@ -9,11 +9,11 @@ import CloseIcon from "@mui/icons-material/Close";
 import IconButton from "@mui/material/IconButton";
 
 export function Dates() {
-  const { fromDate, toDate, setDates, loadDates } = useFilterStore();
+  const { fromDate, toDate, setDates, loadFilters } = useFilterStore();
 
   useEffect(() => {
-    loadDates();
-  }, [loadDates]);
+    loadFilters();
+  }, [loadFilters]);
 
   const dates = {
     from: fromDate ? dayjs(fromDate) : null,
