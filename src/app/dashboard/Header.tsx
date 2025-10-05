@@ -1,11 +1,11 @@
+import { FORMAT_DATE } from "@/constants/dashboard";
+import { TypeHasFilter } from "@/types/dashoard";
 import { useFilterStore } from "@/store/filterStore";
 import { useEffect, useState } from "react";
 import { Box, Button, Icon, IconButton, Typography } from "@mui/material";
 import dayjs from "dayjs";
 import CloseIcon from "@mui/icons-material/Close";
 import FilterListIcon from "@mui/icons-material/FilterList";
-
-type TypeHasFilter = { filter: string; value: string; remover: () => void };
 
 interface Props {
   openFilters: boolean;
@@ -34,7 +34,7 @@ export function Header({ openFilters, setOpenFilters }: Props) {
     if (fromDate) {
       updatedHasFilters.push({
         filter: "from",
-        value: dayjs(fromDate).format("DD/MM/YYYY"),
+        value: dayjs(fromDate).format(FORMAT_DATE),
         remover: () => setDates(null, toDate),
       });
     } else {
@@ -44,7 +44,7 @@ export function Header({ openFilters, setOpenFilters }: Props) {
     if (toDate) {
       updatedHasFilters.push({
         filter: "to",
-        value: dayjs(toDate).format("DD/MM/YYYY"),
+        value: dayjs(toDate).format(FORMAT_DATE),
         remover: () => setDates(fromDate, null),
       });
     } else {

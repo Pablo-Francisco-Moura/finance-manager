@@ -15,3 +15,9 @@ export type TypeTransaction = {
 export type TypeTableColumn = { label: string; searchBy?: string };
 
 export type TypeRowsPerPage = (typeof ROWS_PER_PAGE_OPTIONS)[number];
+
+export type TypeHasFilter = {
+  filter: string;
+  value: string;
+  remover: () => void;
+};

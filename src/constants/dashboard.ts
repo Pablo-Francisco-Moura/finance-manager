@@ -4,6 +4,8 @@ import { mapTransactionsData } from "@/utils/mapTransactionsData";
 import { TypeTableColumn, TypeTransaction } from "@/types/dashoard";
 import transactionsData from "@/json/transactions.json";
 
+export const FORMAT_DATE = "DD/MM/YYYY";
+
 export const TRANSACTIONS_DATA = mapTransactionsData(
   transactionsData as TypeTransaction[]
 );
