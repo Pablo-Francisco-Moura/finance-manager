@@ -1,9 +1,9 @@
 import { useFilterStore } from "@/store/filterStore";
 import { useEffect, useState } from "react";
 import { Box, Button, Icon, IconButton, Typography } from "@mui/material";
+import dayjs from "dayjs";
 import CloseIcon from "@mui/icons-material/Close";
 import FilterListIcon from "@mui/icons-material/FilterList";
-import dayjs from "dayjs";
 
 type TypeHasFilter = { filter: string; value: string; remover: () => void };
 
@@ -13,7 +13,14 @@ interface Props {
 }
 
 export function Header({ openFilters, setOpenFilters }: Props) {
-  const { fromDate, toDate, loadFilters, setDates } = useFilterStore();
+  const {
+    toDate,
+    setDates,
+    fromDate,
+    loadFilters,
+    noTransactionTypes,
+    setNoTransactionTypes,
+  } = useFilterStore();
 
   const [hasFilters, setHasFilters] = useState<TypeHasFilter[]>([]);
 
@@ -26,25 +33,37 @@ export function Header({ openFilters, setOpenFilters }: Props) {
 
     if (fromDate) {
       updatedHasFilters.push({
-        filter: "From",
-        value: fromDate,
+        filter: "from",
+        value: dayjs(fromDate).format("DD/MM/YYYY"),
         remover: () => setDates(null, toDate),
       });
     } else {
-      updatedHasFilters = updatedHasFilters.filter((i) => i.filter !== "From");
+      updatedHasFilters = updatedHasFilters.filter((i) => i.filter !== "from");
     }
 
     if (toDate) {
       updatedHasFilters.push({
-        filter: "To",
-        value: toDate,
+        filter: "to",
+        value: dayjs(toDate).format("DD/MM/YYYY"),
         remover: () => setDates(fromDate, null),
       });
     } else {
-      updatedHasFilters = updatedHasFilters.filter((i) => i.filter !== "To");
+      updatedHasFilters = updatedHasFilters.filter((i) => i.filter !== "to");
     }
+
+    if (noTransactionTypes && noTransactionTypes.length > 0) {
+      noTransactionTypes.map((type) => {
+        updatedHasFilters.push({
+          filter: type,
+          value: `no ${type.charAt(0).toUpperCase() + type.slice(1)}`,
+          remover: () =>
+            setNoTransactionTypes(noTransactionTypes.filter((t) => t !== type)),
+        });
+      });
+    }
+
     setHasFilters(updatedHasFilters);
-  }, [fromDate, toDate]);
+  }, [fromDate, toDate, noTransactionTypes]);
 
   return (
     <Box
@@ -73,7 +92,7 @@ export function Header({ openFilters, setOpenFilters }: Props) {
             }}
           >
             <Typography color="text.primary" align="center">
-              {`${i.filter}: ${dayjs(i.value).format("DD/MM/YYYY")}`}
+              {i.value}
               <IconButton>
                 <CloseIcon color="error" onClick={i.remover} />
               </IconButton>

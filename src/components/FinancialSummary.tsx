@@ -31,7 +31,7 @@ const Value = styled.div`
 `;
 
 export function FinancialSummary() {
-  const { fromDate, toDate } = useFilterStore();
+  const { fromDate, toDate, noTransactionTypes } = useFilterStore();
 
   const [transactions, setTransactions] = useState(TRANSACTIONS_DATA);
 
@@ -79,18 +79,27 @@ export function FinancialSummary() {
   useEffect(() => {
     let filteredTransactions = [...TRANSACTIONS_DATA];
 
+    // Filter by from date.
     if (fromDate) {
       const from = new Date(fromDate).getTime();
       filteredTransactions = filteredTransactions.filter((t) => t.date >= from);
     }
 
+    // Filter by to date.
     if (toDate) {
       const to = new Date(toDate).getTime();
       filteredTransactions = filteredTransactions.filter((t) => t.date <= to);
     }
 
+    // Filter by no transaction types.
+    if (noTransactionTypes && noTransactionTypes.length > 0) {
+      filteredTransactions = filteredTransactions.filter(
+        (t) => !noTransactionTypes.includes(t.transaction_type)
+      );
+    }
+
     setTransactions(filteredTransactions);
-  }, [fromDate, toDate]);
+  }, [fromDate, toDate, noTransactionTypes]);
 
   return (
     <div

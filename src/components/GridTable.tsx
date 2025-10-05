@@ -22,7 +22,7 @@ import { TypeRowsPerPage } from "@/types/dashoard";
 import { useEffect, useState } from "react";
 
 export function GridTable() {
-  const { fromDate, toDate } = useFilterStore();
+  const { fromDate, toDate, noTransactionTypes } = useFilterStore();
 
   const [page, setPage] = useState(0);
   const [valueSearch, setValueSearch] = useState<TypeValueSearch>(
@@ -34,15 +34,26 @@ export function GridTable() {
   const applyFilters = () => {
     let filteredTransactions = [...TRANSACTIONS_DATA];
 
+    // Filter by from date.
     if (fromDate) {
       const from = new Date(fromDate).getTime();
       filteredTransactions = filteredTransactions.filter((t) => t.date >= from);
     }
+
+    // Filter by to date.
     if (toDate) {
       const to = new Date(toDate).getTime();
       filteredTransactions = filteredTransactions.filter((t) => t.date <= to);
     }
 
+    // Filter by no transaction types.
+    if (noTransactionTypes && noTransactionTypes.length > 0) {
+      filteredTransactions = filteredTransactions.filter(
+        (t) => !noTransactionTypes.includes(t.transaction_type)
+      );
+    }
+
+    // Filter by search.
     filteredTransactions = filteredTransactions.filter((item) => {
       return Object.entries(valueSearch).every(([key, searchValue]) => {
         if (!searchValue) return true;
@@ -61,7 +72,7 @@ export function GridTable() {
   useEffect(() => {
     applyFilters();
     setPage(0);
-  }, [fromDate, toDate, valueSearch]);
+  }, [fromDate, toDate, valueSearch, noTransactionTypes]);
 
   const paginatedList = transactions.slice(
     page * rowsPerPage,
