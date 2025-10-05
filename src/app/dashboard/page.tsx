@@ -1,9 +1,15 @@
 "use client";
-import { useEffect } from "react";
+import { Header } from "./Header";
+import { Filters } from "@/components/Filters";
+import { Content } from "./Content";
 import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
 export default function Dashboard() {
   const router = useRouter();
+
+  const [openFilters, setOpenFilters] = useState(false);
+
   useEffect(() => {
     const isLoggedIn = localStorage.getItem("isLoggedIn");
     if (!isLoggedIn) {
@@ -14,16 +20,24 @@ export default function Dashboard() {
   return (
     <div
       style={{
+        gap: "12px",
+        flex: 1,
+        margin: "12px",
         display: "flex",
-        minHeight: "100vh",
+        padding: "12px",
+        overflow: "auto",
         alignItems: "center",
+        borderRadius: "10px",
         flexDirection: "column",
         justifyContent: "center",
+        backgroundColor: "#cbd1d6",
       }}
     >
-      <h1>Dashboard</h1>
+      <Header openFilters={openFilters} setOpenFilters={setOpenFilters} />
 
-      <p>Welcome! You are logged in.</p>
+      <Filters open={openFilters} onClose={() => setOpenFilters(false)} />
+
+      <Content />
     </div>
   );
 }
