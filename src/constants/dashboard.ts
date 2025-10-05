@@ -72,3 +72,5 @@ export const ORDERS_BY = [
     icon: ArrowDropDownIcon,
   },
 ] as const;
+
+export const NAVS = ["extract", "graphic"] as const;

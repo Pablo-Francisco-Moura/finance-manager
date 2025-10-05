@@ -3,6 +3,7 @@ import {
   INITIAL_SEARCH_VALUES,
   TABLE_COLUMNS_TO_SORT,
 } from "@/constants/dashboard";
+import { Nav } from "./Nav";
 import { GridTable } from "@/components/GridTable";
 import { useFilterStore } from "@/store/filterStore";
 import { TypeValueSearch } from "@/types/search";
@@ -101,14 +102,25 @@ export function Content() {
     >
       <FinancialSummary transactions={transactions} />
 
-      <GridTable
-        page={page}
-        orderBy={orderBy}
-        setPage={setPage}
-        valueSearch={valueSearch}
-        transactions={transactions}
-        setValueSearch={setValueSearch}
-      />
+      <div
+        style={{
+          gap: "12px",
+          flex: 1,
+          display: "flex",
+          flexDirection: "column",
+        }}
+      >
+        <Nav />
+
+        <GridTable
+          page={page}
+          orderBy={orderBy}
+          setPage={setPage}
+          valueSearch={valueSearch}
+          transactions={transactions}
+          setValueSearch={setValueSearch}
+        />
+      </div>
     </div>
   );
 }

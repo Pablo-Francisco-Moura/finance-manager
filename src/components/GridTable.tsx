@@ -56,6 +56,7 @@ export function GridTable({
     <TableContainer
       component={Paper}
       sx={{
+        flex: 1,
         display: "flex",
         padding: "12px",
         borderRadius: "10px",
