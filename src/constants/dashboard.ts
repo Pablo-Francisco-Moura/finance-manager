@@ -74,3 +74,7 @@ export const ORDERS_BY = [
 ] as const;
 
 export const NAVS = ["extract", "graphic"] as const;
+
+export const LIMIT_OPTIONS = [
+  500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000,
+] as const;
