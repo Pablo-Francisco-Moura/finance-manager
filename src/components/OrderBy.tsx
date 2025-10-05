@@ -8,6 +8,7 @@ import {
 import { TypeOrderBy } from "@/types/dashoard";
 import { useFilterStore } from "@/store/filterStore";
 import { ORDERS_BY, TABLE_COLUMNS_TO_SORT } from "@/constants/dashboard";
+import CloseIcon from "@mui/icons-material/Close";
 
 export function OrderBy() {
   const { orderBy, setOrderBy } = useFilterStore();
@@ -40,7 +41,7 @@ export function OrderBy() {
           labelId="order-by-select-label"
           onChange={(e) => {
             const newOrderBy: TypeOrderBy = {
-              order: orderBy?.order || "ascending",
+              order: orderBy?.order || "descending",
               column: e.target.value,
             };
 
@@ -74,6 +75,11 @@ export function OrderBy() {
           </IconButton>
         ))}
       </div>
+      {orderBy && (
+        <IconButton>
+          <CloseIcon color="error" onClick={() => setOrderBy(undefined)} />
+        </IconButton>
+      )}
     </div>
   );
 }
