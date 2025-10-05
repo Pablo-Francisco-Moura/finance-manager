@@ -12,6 +12,7 @@ interface Props {
 export function Graphics({ transactions }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
 
+  const [limitPoints, setLimitPoints] = useState<number>(1500);
   const [containerWidth, setContainerWidth] = useState<number>(0);
 
   const updateChartSize = () => {
@@ -43,10 +44,12 @@ export function Graphics({ transactions }: Props) {
       }}
     >
       <AccumulatedBalance
+        limitPoints={limitPoints}
         transactions={transactions}
         containerWidth={containerWidth}
       />
       <Scatterplot
+        limitPoints={limitPoints}
         transactions={transactions}
         containerWidth={containerWidth}
       />
