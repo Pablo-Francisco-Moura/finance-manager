@@ -7,15 +7,38 @@ interface Props {
   containerWidth: number;
 }
 
+function reduceTransactions(
+  transactions: TypeTransaction[],
+  maxPoints: number
+) {
+  const n = transactions.length;
+  if (n <= maxPoints) return transactions;
+  // Always includes the first and last.
+  const step = (n - 1) / (maxPoints - 1);
+  const reduced: TypeTransaction[] = [];
+  for (let i = 0; i < maxPoints; i++) {
+    const idx = Math.round(i * step);
+    reduced.push(transactions[idx]);
+  }
+  return reduced;
+}
+
 export function Scatterplot({ transactions, containerWidth }: Props) {
   const MAX_POINTS = 1000;
-  const filteredTransactions = transactions.slice(0, MAX_POINTS);
+  // Sort by date to ensure temporal integrity.
+  const sortedTransactions = transactions
+    .slice()
+    .sort((a, b) => a.date - b.date);
+  const filteredTransactions = reduceTransactions(
+    sortedTransactions,
+    MAX_POINTS
+  );
 
-  // Scatterplot: each record is a point, x = date
+  // Scatterplot: each record is a point, x = date.
   const options = {
     chart: { type: "scatter" },
     title: {
-      text: `Individual Transactions (max points: ${MAX_POINTS})`,
+      text: `Individual Transactions (max points: ${MAX_POINTS} - points: ${filteredTransactions.length})`,
     },
     xAxis: {
       title: { text: "Date" },
@@ -79,7 +102,7 @@ export function Scatterplot({ transactions, containerWidth }: Props) {
       highcharts={Highcharts}
       options={options}
       containerProps={{
-        style: { minHeight: "400px", borderRadius: "4px" },
+        style: { minHeight: "400px", borderRadius: "8px" },
       }}
     />
   );

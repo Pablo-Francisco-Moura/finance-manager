@@ -39,7 +39,7 @@ export function PieChart({ transactions, containerWidth }: Props) {
       options={options}
       highcharts={Highcharts}
       containerProps={{
-        style: { minHeight: "400px", borderRadius: "4px" },
+        style: { minHeight: "400px", borderRadius: "8px" },
       }}
     />
   );

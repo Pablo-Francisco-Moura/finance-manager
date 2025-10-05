@@ -12,8 +12,6 @@ interface Props {
 export function Graphics({ transactions }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const filteredTransactions = transactions.slice(0, 10);
-
   const [containerWidth, setContainerWidth] = useState<number>(0);
 
   const updateChartSize = () => {
@@ -45,17 +43,14 @@ export function Graphics({ transactions }: Props) {
       }}
     >
       <AccumulatedBalance
-        transactions={filteredTransactions}
+        transactions={transactions}
         containerWidth={containerWidth}
       />
       <Scatterplot
-        transactions={filteredTransactions}
+        transactions={transactions}
         containerWidth={containerWidth}
       />
-      <PieChart
-        transactions={filteredTransactions}
-        containerWidth={containerWidth}
-      />
+      <PieChart transactions={transactions} containerWidth={containerWidth} />
     </Box>
   );
 }
