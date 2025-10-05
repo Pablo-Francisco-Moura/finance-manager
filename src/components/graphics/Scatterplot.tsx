@@ -36,7 +36,7 @@ export function Scatterplot({ transactions, containerWidth }: Props) {
 
   // Scatterplot: each record is a point, x = date.
   const options = {
-    chart: { type: "scatter" },
+    chart: { type: "scatter", zoomType: "xy" },
     title: {
       text: `Individual Transactions (max points: ${MAX_POINTS} - points: ${filteredTransactions.length})`,
     },

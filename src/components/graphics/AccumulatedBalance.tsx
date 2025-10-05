@@ -20,7 +20,7 @@ export function AccumulatedBalance({ transactions, containerWidth }: Props) {
   });
 
   const options = {
-    chart: { type: "line" },
+    chart: { type: "line", zoomType: "xy" },
     title: {
       text: `Balance Accumulated Over Time (points: ${transactions.length})`,
     },
