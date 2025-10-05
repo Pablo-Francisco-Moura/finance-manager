@@ -7,12 +7,15 @@ interface Props {
 }
 
 export function Scatterplot({ transactions }: Props) {
-  const filteredTransactions = transactions.slice(0, 500);
+  const MAX_POINTS = 1000;
+  const filteredTransactions = transactions.slice(0, MAX_POINTS);
 
   // Scatterplot: each record is a point, x = date
   const options = {
     chart: { type: "scatter" },
-    title: { text: "Individual Transactions" },
+    title: {
+      text: `Individual Transactions (max points: ${MAX_POINTS})`,
+    },
     xAxis: {
       title: { text: "Date" },
       type: "datetime",

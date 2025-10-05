@@ -17,7 +17,9 @@ export function PieChart({ transactions }: Props) {
 
   const options = {
     chart: { type: "pie" },
-    title: { text: "Distribution of Transaction Types" },
+    title: {
+      text: `Distribution of Transaction Types (points: ${transactions.length})`,
+    },
     series: [
       {
         name: "Transactions",
