@@ -1,5 +1,5 @@
 "use client";
-import { Button } from "@mui/material";
+import { Button, Typography } from "@mui/material";
 import { useRouter } from "next/navigation";
 
 export default function NotFound() {
@@ -9,14 +9,17 @@ export default function NotFound() {
     <div
       style={{
         gap: 16,
+        height: "100vh",
         display: "flex",
         alignItems: "center",
         flexDirection: "column",
         justifyContent: "center",
-        height: "100vh",
+        backgroundColor: "#f0f2f5",
       }}
     >
-      <div>404 | Page not found!</div>
+      <Typography variant="h4" color="error">
+        404 | Page not found!
+      </Typography>
 
       <Button
         color="primary"
