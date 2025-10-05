@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { TypeTransaction } from "@/types/dashoard";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
@@ -24,7 +25,10 @@ function reduceTransactions(
 }
 
 export function Scatterplot({ transactions, containerWidth }: Props) {
+  const chartRef = useRef<any>(null);
+
   const MAX_POINTS = 1000;
+
   // Sort by date to ensure temporal integrity.
   const sortedTransactions = transactions
     .slice()
@@ -36,7 +40,7 @@ export function Scatterplot({ transactions, containerWidth }: Props) {
 
   // Scatterplot: each record is a point, x = date.
   const options = {
-    chart: { type: "scatter", zoomType: "xy" },
+    chart: { type: "scatter", zoomType: "x" },
     title: {
       text: `Individual Transactions (max points: ${MAX_POINTS} - points: ${filteredTransactions.length})`,
     },
@@ -99,9 +103,11 @@ export function Scatterplot({ transactions, containerWidth }: Props) {
 
   return (
     <HighchartsReact
+      ref={chartRef}
       key={`scatterplot-${containerWidth}`}
-      highcharts={Highcharts}
       options={options}
+      immutable={true}
+      highcharts={Highcharts}
       containerProps={{
         style: { minHeight: "400px", borderRadius: "8px" },
       }}

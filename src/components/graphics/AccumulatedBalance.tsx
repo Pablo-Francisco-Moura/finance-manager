@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { TypeTransaction } from "@/types/dashoard";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
@@ -8,11 +9,15 @@ interface Props {
 }
 
 export function AccumulatedBalance({ transactions, containerWidth }: Props) {
-  const sorted = transactions.slice().sort((a, b) => a.date - b.date);
+  const chartRef = useRef<any>(null);
+
+  const sortedTransactions = transactions
+    .slice()
+    .sort((a, b) => a.date - b.date);
 
   // Calculates accumulated balance
   let balance = 0;
-  const balanceByDate: [number, number][] = sorted.map((t) => {
+  const balanceByDate: [number, number][] = sortedTransactions.map((t) => {
     const value =
       t.transaction_type === "deposit" ? Number(t.amount) : -Number(t.amount);
     balance += value;
@@ -20,7 +25,7 @@ export function AccumulatedBalance({ transactions, containerWidth }: Props) {
   });
 
   const options = {
-    chart: { type: "line", zoomType: "xy" },
+    chart: { type: "line", zoomType: "x" },
     title: {
       text: `Balance Accumulated Over Time (points: ${transactions.length})`,
     },
@@ -49,7 +54,7 @@ export function AccumulatedBalance({ transactions, containerWidth }: Props) {
       },
     },
     yAxis: {
-      title: { text: "Accumulated Balance" },
+      title: { text: "Accumulated Balance R$" },
     },
     tooltip: {
       formatter: function (this: any) {
@@ -74,8 +79,10 @@ export function AccumulatedBalance({ transactions, containerWidth }: Props) {
 
   return (
     <HighchartsReact
+      ref={chartRef}
       key={`accumulatedBalance-${containerWidth}`}
       options={options}
+      immutable={true}
       highcharts={Highcharts}
       containerProps={{
         style: { minHeight: "400px", borderRadius: "8px" },
