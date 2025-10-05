@@ -99,7 +99,7 @@ export function Content() {
         overflow: "auto",
       }}
     >
-      <FinancialSummary />
+      <FinancialSummary transactions={transactions} />
 
       <GridTable
         page={page}

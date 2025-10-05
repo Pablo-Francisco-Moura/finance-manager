@@ -1,8 +1,7 @@
 import { Typography } from "@mui/material";
 import { getSummary } from "@/utils/getSummary";
-import { useFilterStore } from "@/store/filterStore";
+import { TypeTransaction } from "@/types/dashoard";
 import { TRANSACTIONS_DATA } from "@/constants/dashboard";
-import { useEffect, useState } from "react";
 import { formatCurrencyFromCents } from "@/utils/formatCurrencyFromCents";
 import styled from "styled-components";
 
@@ -30,11 +29,11 @@ const Value = styled.div`
   font-weight: 700;
 `;
 
-export function FinancialSummary() {
-  const { fromDate, toDate, noTransactionTypes } = useFilterStore();
+interface Props {
+  transactions: TypeTransaction[];
+}
 
-  const [transactions, setTransactions] = useState(TRANSACTIONS_DATA);
-
+export function FinancialSummary({ transactions }: Props) {
   const summary = getSummary(transactions);
 
   const cards = [
@@ -75,31 +74,6 @@ export function FinancialSummary() {
       bg: "#1565c0",
     },
   ];
-
-  useEffect(() => {
-    let filteredTransactions = [...TRANSACTIONS_DATA];
-
-    // Filter by from date.
-    if (fromDate) {
-      const from = new Date(fromDate).getTime();
-      filteredTransactions = filteredTransactions.filter((t) => t.date >= from);
-    }
-
-    // Filter by to date.
-    if (toDate) {
-      const to = new Date(toDate).getTime();
-      filteredTransactions = filteredTransactions.filter((t) => t.date <= to);
-    }
-
-    // Filter by no transaction types.
-    if (noTransactionTypes && noTransactionTypes.length > 0) {
-      filteredTransactions = filteredTransactions.filter(
-        (t) => !noTransactionTypes.includes(t.transaction_type)
-      );
-    }
-
-    setTransactions(filteredTransactions);
-  }, [fromDate, toDate, noTransactionTypes]);
 
   return (
     <div
