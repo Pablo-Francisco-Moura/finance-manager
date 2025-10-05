@@ -8,7 +8,10 @@ interface FilterState {
   noTransactionTypes: string[];
 
   setDates: (from: string | null, to: string | null) => void;
-  setOrderBy: (order: TypeOrderBy | undefined) => void;
+  setOrderBy: (
+    order: TypeOrderBy | undefined,
+    equalsIsUndefined?: boolean
+  ) => void;
   loadFilters: () => void;
   setNoTransactionTypes: (types: string[]) => void;
 }
@@ -25,9 +28,18 @@ export const useFilterStore = create<FilterState>((set) => ({
     localStorage.setItem("toDate", to || "");
   },
 
-  setOrderBy: (order) => {
-    set({ orderBy: order });
-    localStorage.setItem("orderBy", JSON.stringify(order));
+  setOrderBy: (order, equalsIsUndefined) => {
+    set((state) => {
+      if (equalsIsUndefined) {
+        const isSame = JSON.stringify(state.orderBy) === JSON.stringify(order);
+        const newOrder = isSame ? undefined : order;
+        localStorage.setItem("orderBy", JSON.stringify(newOrder));
+        return { orderBy: newOrder };
+      } else {
+        localStorage.setItem("orderBy", JSON.stringify(order));
+        return { orderBy: order };
+      }
+    });
   },
 
   loadFilters: () => {

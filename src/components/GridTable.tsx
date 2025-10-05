@@ -145,7 +145,10 @@ export function GridTable() {
                         <IconButton
                           key={o.order}
                           onClick={() =>
-                            setOrderBy({ order: o.order, column: column.label })
+                            setOrderBy(
+                              { order: o.order, column: column.label },
+                              true
+                            )
                           }
                         >
                           <o.icon
