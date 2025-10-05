@@ -1,3 +1,4 @@
+import { TypeTransaction } from "@/types/dashoard";
 import { InputAdornment, TextField, Tooltip } from "@mui/material";
 import { TypeSetValueSearch, TypeValueSearch } from "@/types/search";
 import { useState, useEffect, ChangeEvent, useRef } from "react";
@@ -5,7 +6,7 @@ import HelpIcon from "@mui/icons-material/Help";
 import SearchIcon from "@mui/icons-material/Search";
 
 interface Props {
-  list: any[];
+  list: TypeTransaction[];
   searchBy: string;
   placeholder: string;
   valueSearch: TypeValueSearch;
@@ -19,7 +20,7 @@ export function Search({
   valueSearch,
   setValueSearch,
 }: Props) {
-  const lastFilteredRef = useRef<any[]>([]);
+  const lastFilteredRef = useRef<TypeTransaction[]>([]);
 
   const [error, setError] = useState(false);
 
@@ -38,14 +39,8 @@ export function Search({
     const filtered = list.filter((item) => {
       return Object.entries(valueSearch).every(([key, searchValue]) => {
         if (!searchValue) return true;
-        const itemValue = item?.[key];
+        const itemValue = item?.[key as keyof typeof item];
         if (itemValue == null) return false;
-        if (typeof itemValue === "object" && "name" in itemValue) {
-          return itemValue.name
-            .toString()
-            .toLowerCase()
-            .includes(searchValue.toLowerCase());
-        }
         return itemValue
           .toString()
           .toLowerCase()
@@ -58,7 +53,7 @@ export function Search({
     if (JSON.stringify(lastFilteredRef.current) !== JSON.stringify(filtered)) {
       lastFilteredRef.current = filtered;
     }
-  }, [list, valueSearch]);
+  }, [list, valueSearch, inputValue.length]);
 
   return (
     <TextField
