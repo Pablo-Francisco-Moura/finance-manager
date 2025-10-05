@@ -17,8 +17,8 @@ export default function NotFound() {
       <div>Page not found</div>
 
       <Button
-        variant="contained"
         color="primary"
+        variant="contained"
         onClick={() => router.push("/dashboard")}
       >
         Go to Dashboard
