@@ -3,13 +3,18 @@ import {
   INITIAL_SEARCH_VALUES,
   TABLE_COLUMNS_TO_SORT,
 } from "@/constants/dashboard";
+import { Nav } from "./Nav";
+import { Graphics } from "@/components/graphics";
 import { GridTable } from "@/components/GridTable";
+import { useNavStore } from "@/store/navStore";
 import { useFilterStore } from "@/store/filterStore";
 import { TypeValueSearch } from "@/types/search";
 import { FinancialSummary } from "@/components/FinancialSummary";
+import { CircularProgress } from "@mui/material";
 import { useCallback, useEffect, useState } from "react";
 
 export function Content() {
+  const { subRoute } = useNavStore();
   const { orderBy, fromDate, toDate, noTransactionTypes } = useFilterStore();
 
   const [page, setPage] = useState(0);
@@ -88,6 +93,12 @@ export function Content() {
     setPage(0);
   }, [applyFilters]);
 
+  useEffect(() => {
+    if (subRoute == "graphic") {
+      setValueSearch(INITIAL_SEARCH_VALUES);
+    }
+  }, [subRoute]);
+
   return (
     <div
       style={{
@@ -100,15 +111,39 @@ export function Content() {
       }}
     >
       <FinancialSummary transactions={transactions} />
-
-      <GridTable
-        page={page}
-        orderBy={orderBy}
-        setPage={setPage}
-        valueSearch={valueSearch}
-        transactions={transactions}
-        setValueSearch={setValueSearch}
-      />
+      <div
+        style={{
+          gap: "12px",
+          flex: 1,
+          display: "flex",
+          flexDirection: "column",
+        }}
+      >
+        <Nav />
+        {subRoute === "extract" ? (
+          <GridTable
+            page={page}
+            orderBy={orderBy}
+            setPage={setPage}
+            valueSearch={valueSearch}
+            transactions={transactions}
+            setValueSearch={setValueSearch}
+          />
+        ) : subRoute === "graphic" ? (
+          <Graphics transactions={transactions} />
+        ) : (
+          <div
+            style={{
+              height: "100%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <CircularProgress size={100} />
+          </div>
+        )}
+      </div>
     </div>
   );
 }

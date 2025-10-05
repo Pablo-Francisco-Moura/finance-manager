@@ -11,13 +11,21 @@ interface Props {
 
 export function FormInput({ type, label, value, setValue, required }: Props) {
   return (
-    <TextField
-      type={type}
-      value={value}
-      label={label}
-      variant="outlined"
-      onChange={(e) => setValue(e.target.value)}
-      required={required}
-    />
+    <div
+      style={{
+        backgroundColor: "#f0f2f5",
+        display: "flex",
+        flexDirection: "column",
+      }}
+    >
+      <TextField
+        type={type}
+        value={value}
+        label={label}
+        variant="outlined"
+        onChange={(e) => setValue(e.target.value)}
+        required={required}
+      />
+    </div>
   );
 }

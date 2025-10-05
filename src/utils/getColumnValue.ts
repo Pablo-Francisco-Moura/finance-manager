@@ -13,7 +13,7 @@ export const getColumnValue = ({ index, column, transaction }: Props) => {
     case "Date":
       return transaction.formattedDate;
     case "Value":
-      return `R$ ${transaction.formattedAmount}`;
+      return transaction.formattedAmount;
     case "Type":
       return transaction.transaction_type;
     case "Currency":
