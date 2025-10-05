@@ -1,0 +1,75 @@
+import { Box, Typography } from "@mui/material";
+import { TypeTransaction } from "@/types/dashoard";
+import HighchartsReact from "highcharts-react-official";
+import Highcharts from "highcharts";
+
+interface Props {
+  transactions: TypeTransaction[];
+}
+
+export function AccumulatedBalance({ transactions }: Props) {
+  const sorted = transactions.slice().sort((a, b) => a.date - b.date);
+
+  // Calculates accumulated balance
+  let balance = 0;
+  const balanceByDate: [number, number][] = sorted.map((t) => {
+    const value =
+      t.transaction_type === "deposit" ? Number(t.amount) : -Number(t.amount);
+    balance += value;
+    return [t.date, balance];
+  });
+
+  const options = {
+    chart: { type: "line" },
+    title: {
+      text: `Balance Accumulated Over Time (points: ${transactions.length})`,
+    },
+    xAxis: {
+      type: "datetime",
+      title: { text: "Date" },
+      labels: {
+        formatter: function (this: any) {
+          const date = new Date(this.value);
+          const month = String(date.getMonth() + 1).padStart(2, "0");
+          const day = String(date.getDate()).padStart(2, "0");
+          const year = String(date.getFullYear()).slice(-2);
+          if (
+            this.isFirst ||
+            (this.axis.tickPositions &&
+              date.getFullYear() !==
+                new Date(
+                  this.axis.tickPositions[this.tickPos - 1]
+                ).getFullYear())
+          ) {
+            return `${day}/${month}/${year}`;
+          }
+          return `${day}/${month}`;
+        },
+      },
+    },
+    yAxis: {
+      title: { text: "Accumulated Balance" },
+    },
+    tooltip: {
+      formatter: function (this: any) {
+        const date = new Date(this.x);
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+        const year = String(date.getFullYear()).slice(-2);
+        const value = this.y.toLocaleString("pt-BR", {
+          minimumFractionDigits: 2,
+        });
+        return `<b>Date:</b> ${day}/${month}/${year}<br/><b>Balance:</b> ${value}`;
+      },
+    },
+    series: [
+      {
+        name: "Accumulated Balance",
+        data: balanceByDate,
+        color: "#1976d2",
+      },
+    ],
+  };
+
+  return <HighchartsReact highcharts={Highcharts} options={options} />;
+}
