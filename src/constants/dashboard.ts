@@ -1,8 +1,14 @@
+import {
+  TypeTableColumn,
+  TypeTransaction,
+  TypeTableColumnToSort,
+} from "@/types/dashoard";
 import { Dates } from "@/components/Dates";
 import { TransactionTypes } from "@/components/TransactionTypes";
 import { mapTransactionsData } from "@/utils/mapTransactionsData";
-import { TypeTableColumn, TypeTransaction } from "@/types/dashoard";
+import ArrowDropUpIcon from "@mui/icons-material/ArrowDropUp";
 import transactionsData from "@/json/transactions.json";
+import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 
 export const FORMAT_DATE = "DD/MM/YYYY";
 
@@ -39,4 +45,25 @@ export const DATE_KEYS = ["from", "to"] as const;
 export const FILTERS = [
   { name: "Date", component: Dates },
   { name: "Transaction Types", component: TransactionTypes },
+] as const;
+
+export const TABLE_COLUMNS_TO_SORT: TypeTableColumnToSort[] = [
+  { column: "Date", key: "date" },
+  { column: "Value", key: "formattedAmount" },
+  { column: "Type", key: "transaction_type" },
+  { column: "Currency", key: "currency" },
+  { column: "Account", key: "account" },
+  { column: "Industry", key: "industry" },
+  { column: "State", key: "state" },
+] as const;
+
+export const ORDERS_BY = [
+  {
+    order: "ascending",
+    icon: ArrowDropUpIcon,
+  },
+  {
+    order: "descending",
+    icon: ArrowDropDownIcon,
+  },
 ] as const;

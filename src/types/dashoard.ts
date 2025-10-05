@@ -12,7 +12,15 @@ export type TypeTransaction = {
   transaction_type: "deposit" | "withdraw";
 };
 
-export type TypeTableColumn = { label: string; searchBy?: string };
+export type TypeTableColumn = {
+  label: string;
+  searchBy?: keyof TypeTransaction;
+};
+
+export type TypeTableColumnToSort = {
+  column: string;
+  key: keyof TypeTransaction;
+};
 
 export type TypeRowsPerPage = (typeof ROWS_PER_PAGE_OPTIONS)[number];
 
@@ -20,4 +28,11 @@ export type TypeHasFilter = {
   filter: string;
   value: string;
   remover: () => void;
+};
+
+export type TypeOrder = "ascending" | "descending";
+
+export type TypeOrderBy = {
+  order: TypeOrder;
+  column: string;
 };
