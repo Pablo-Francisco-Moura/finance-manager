@@ -10,8 +10,8 @@ import { useNavStore } from "@/store/navStore";
 import { useFilterStore } from "@/store/filterStore";
 import { TypeValueSearch } from "@/types/search";
 import { FinancialSummary } from "@/components/FinancialSummary";
-import { useCallback, useEffect, useState } from "react";
 import { CircularProgress } from "@mui/material";
+import { useCallback, useEffect, useState } from "react";
 
 export function Content() {
   const { subRoute } = useNavStore();
@@ -128,10 +128,10 @@ export function Content() {
         ) : (
           <div
             style={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
               height: "100%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
             }}
           >
             <CircularProgress size={100} />
