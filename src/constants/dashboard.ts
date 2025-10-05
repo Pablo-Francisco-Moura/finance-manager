@@ -4,6 +4,7 @@ import {
   TypeTableColumnToSort,
 } from "@/types/dashoard";
 import { Dates } from "@/components/Dates";
+import { OrderBy } from "@/components/OrderBy";
 import { TransactionTypes } from "@/components/TransactionTypes";
 import { mapTransactionsData } from "@/utils/mapTransactionsData";
 import ArrowDropUpIcon from "@mui/icons-material/ArrowDropUp";
@@ -45,6 +46,10 @@ export const DATE_KEYS = ["from", "to"] as const;
 export const FILTERS = [
   { name: "Date", component: Dates },
   { name: "Transaction Types", component: TransactionTypes },
+  {
+    name: "orderBy",
+    component: OrderBy,
+  },
 ] as const;
 
 export const TABLE_COLUMNS_TO_SORT: TypeTableColumnToSort[] = [
