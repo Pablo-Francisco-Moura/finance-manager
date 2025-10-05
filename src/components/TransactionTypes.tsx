@@ -7,14 +7,13 @@ export function TransactionTypes() {
     new Set(TRANSACTIONS_DATA.map((t) => t.transaction_type))
   );
 
-  const { transactionTypes: selectedTypes, setTransactionTypes } =
-    useFilterStore();
+  const { noTransactionTypes, setNoTransactionTypes } = useFilterStore();
 
   const handleToggle = (type: string) => {
-    if (selectedTypes.includes(type)) {
-      setTransactionTypes(selectedTypes.filter((t) => t !== type));
+    if (noTransactionTypes.includes(type)) {
+      setNoTransactionTypes(noTransactionTypes.filter((t) => t !== type));
     } else {
-      setTransactionTypes([...selectedTypes, type]);
+      setNoTransactionTypes([...noTransactionTypes, type]);
     }
   };
 
@@ -22,10 +21,10 @@ export function TransactionTypes() {
     ? transactionTypes.map((type) => (
         <Typography key={type} color="textPrimary">
           <Switch
-            checked={selectedTypes.includes(type)}
+            checked={!noTransactionTypes.includes(type)}
             onChange={() => handleToggle(type)}
           />
-          {type}
+          {type.charAt(0).toUpperCase() + type.slice(1)}
         </Typography>
       ))
     : null;
