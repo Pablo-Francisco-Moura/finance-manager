@@ -45,7 +45,7 @@ export function Filters({ open, onClose }: Props) {
     <Modal open={open} onClose={onClose}>
       <Box
         sx={{
-          p: "12px",
+          p: "20px",
           top: "50%",
           gap: "12px",
           display: "flex",
