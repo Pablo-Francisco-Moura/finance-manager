@@ -1,6 +1,6 @@
 import { FORMAT_DATE } from "@/constants/dashboard";
 import { TypeTransaction } from "@/types/dashoard";
-import { formatNumberFromCents } from "./formatNumberFromCents";
+import { formatAmountFromCents, formatAmountToCents } from "./formatAmount";
 import dayjs from "dayjs";
 
 export const mapTransactionsData = (
@@ -12,8 +12,9 @@ export const mapTransactionsData = (
     .map((transaction) => {
       return {
         ...transaction,
+        amount: formatAmountToCents(Number(transaction.amount)),
         formattedDate: dayjs(transaction.date).format(FORMAT_DATE),
-        formattedAmount: formatNumberFromCents(Number(transaction.amount)),
+        formattedAmount: formatAmountFromCents(Number(transaction.amount)),
       };
     });
 };

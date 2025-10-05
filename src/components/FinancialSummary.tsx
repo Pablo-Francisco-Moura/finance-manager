@@ -1,9 +1,8 @@
 import { Typography } from "@mui/material";
 import { getSummary } from "@/utils/getSummary";
 import { TypeTransaction } from "@/types/dashoard";
-import { TRANSACTIONS_DATA } from "@/constants/dashboard";
-import { formatCurrencyFromCents } from "@/utils/formatCurrencyFromCents";
 import styled from "styled-components";
+import { formatAmountToFixedAndCentsWithSymbol } from "@/utils/formatAmount";
 
 const Card = styled.div<{ bg: string }>`
   color: #fff;
@@ -40,37 +39,25 @@ export function FinancialSummary({ transactions }: Props) {
     {
       key: "revenues",
       title: "Revenues",
-      value: formatCurrencyFromCents(
-        summary.revenues,
-        TRANSACTIONS_DATA[0]?.currency
-      ),
+      value: formatAmountToFixedAndCentsWithSymbol(summary.revenues),
       bg: "#2e7d32",
     },
     {
       key: "expenses",
       title: "Expenses",
-      value: formatCurrencyFromCents(
-        summary.expenses,
-        TRANSACTIONS_DATA[0]?.currency
-      ),
+      value: formatAmountToFixedAndCentsWithSymbol(summary.expenses),
       bg: "#c62828",
     },
     {
       key: "pending",
       title: "Pending",
-      value: formatCurrencyFromCents(
-        summary.pending,
-        TRANSACTIONS_DATA[0]?.currency
-      ),
+      value: formatAmountToFixedAndCentsWithSymbol(summary.pending),
       bg: "#f9a825",
     },
     {
       key: "totalBalance",
       title: "Total Balance",
-      value: formatCurrencyFromCents(
-        summary.totalBalance,
-        TRANSACTIONS_DATA[0]?.currency
-      ),
+      value: formatAmountToFixedAndCentsWithSymbol(summary.totalBalance),
       bg: "#1565c0",
     },
   ];

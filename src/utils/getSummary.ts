@@ -1,29 +1,28 @@
 import { TypeTransaction } from "@/types/dashoard";
-import { parseAmountToCents } from "./parseAmountToCents";
 
 export const getSummary = (transactions: TypeTransaction[]) => {
   const init = { revenues: 0, expenses: 0, pending: 0, totalBalance: 0 };
   const now = Date.now();
 
-  return transactions.reduce((acc, tx) => {
-    const cents = parseAmountToCents(tx.amount);
-
+  const summary = transactions.reduce((acc, tx) => {
     // Future transactions count as pending.
     if (tx.date > now) {
-      acc.pending += cents;
+      acc.pending += tx.amount;
       return acc;
     }
 
     switch (tx.transaction_type) {
       case "deposit":
-        acc.revenues += cents;
-        acc.totalBalance += cents;
+        acc.revenues += tx.amount;
+        acc.totalBalance += tx.amount;
         break;
       case "withdraw":
-        acc.expenses += cents;
-        acc.totalBalance -= cents;
+        acc.expenses += tx.amount;
+        acc.totalBalance -= tx.amount;
         break;
     }
     return acc;
   }, init);
+
+  return summary;
 };

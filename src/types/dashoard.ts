@@ -3,7 +3,7 @@ import { ROWS_PER_PAGE_OPTIONS } from "@/constants/dashboard";
 export type TypeTransaction = {
   date: number;
   state: string;
-  amount: string;
+  amount: number;
   account: string;
   industry: string;
   currency: string;
