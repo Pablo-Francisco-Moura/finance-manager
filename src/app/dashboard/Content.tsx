@@ -93,6 +93,12 @@ export function Content() {
     setPage(0);
   }, [applyFilters]);
 
+  useEffect(() => {
+    if (subRoute == "graphic") {
+      setValueSearch(INITIAL_SEARCH_VALUES);
+    }
+  }, [subRoute]);
+
   return (
     <div
       style={{
