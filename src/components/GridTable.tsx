@@ -10,100 +10,42 @@ import {
   TablePagination,
 } from "@mui/material";
 import {
+  TypeOrderBy,
+  TypeRowsPerPage,
+  TypeTransaction,
+} from "@/types/dashoard";
+import {
   ORDERS_BY,
   TABLE_COLUMNS,
   TRANSACTIONS_DATA,
-  INITIAL_SEARCH_VALUES,
   ROWS_PER_PAGE_OPTIONS,
-  TABLE_COLUMNS_TO_SORT,
 } from "@/constants/dashboard";
 import { Search } from "@/components/Search";
+import { useState } from "react";
 import { useFilterStore } from "@/store/filterStore";
 import { getColumnValue } from "@/utils/getColumnValue";
-import { TypeValueSearch } from "@/types/search";
-import { TypeRowsPerPage } from "@/types/dashoard";
-import { useEffect, useState } from "react";
+import { TypeSetValueSearch, TypeValueSearch } from "@/types/search";
 
-export function GridTable() {
-  const { orderBy, fromDate, toDate, noTransactionTypes, setOrderBy } =
-    useFilterStore();
+interface Props {
+  page: number;
+  orderBy: TypeOrderBy | undefined;
+  valueSearch: TypeValueSearch;
+  transactions: TypeTransaction[];
+  setPage: (update: number) => void;
+  setValueSearch: TypeSetValueSearch;
+}
 
-  const [page, setPage] = useState(0);
-  const [valueSearch, setValueSearch] = useState<TypeValueSearch>(
-    INITIAL_SEARCH_VALUES
-  );
+export function GridTable({
+  page,
+  setPage,
+  orderBy,
+  valueSearch,
+  transactions,
+  setValueSearch,
+}: Props) {
+  const { setOrderBy } = useFilterStore();
+
   const [rowsPerPage, setRowsPerPage] = useState<TypeRowsPerPage>(10);
-  const [transactions, setTransactions] = useState(TRANSACTIONS_DATA);
-
-  const applyFilters = () => {
-    let filteredTransactions = [...TRANSACTIONS_DATA];
-
-    // Filter by from date.
-    if (fromDate) {
-      const from = new Date(fromDate).getTime();
-      filteredTransactions = filteredTransactions.filter((t) => t.date >= from);
-    }
-
-    // Filter by to date.
-    if (toDate) {
-      const to = new Date(toDate).getTime();
-      filteredTransactions = filteredTransactions.filter((t) => t.date <= to);
-    }
-
-    // Filter by no transaction types.
-    if (noTransactionTypes && noTransactionTypes.length > 0) {
-      filteredTransactions = filteredTransactions.filter(
-        (t) => !noTransactionTypes.includes(t.transaction_type)
-      );
-    }
-
-    // Filter by search.
-    filteredTransactions = filteredTransactions.filter((item) => {
-      return Object.entries(valueSearch).every(([key, searchValue]) => {
-        if (!searchValue) return true;
-        const itemValue = item?.[key as keyof typeof item];
-        if (itemValue == null) return false;
-        return itemValue
-          .toString()
-          .toLowerCase()
-          .includes(searchValue.toLowerCase());
-      });
-    });
-
-    // Filter by order by.
-    if (orderBy) {
-      const column = TABLE_COLUMNS_TO_SORT.find(
-        (c) => c.column === orderBy.column
-      )?.key;
-      if (column) {
-        filteredTransactions = filteredTransactions.sort((a, b) => {
-          const aValue = a[column as keyof typeof a];
-          const bValue = b[column as keyof typeof b];
-
-          if (aValue == null || bValue == null) return 0;
-
-          if (orderBy.order === "ascending") {
-            if (typeof aValue === "number" && typeof bValue === "number") {
-              return aValue - bValue;
-            }
-            return aValue.toString().localeCompare(bValue.toString());
-          } else {
-            if (typeof aValue === "number" && typeof bValue === "number") {
-              return bValue - aValue;
-            }
-            return bValue.toString().localeCompare(aValue.toString());
-          }
-        });
-      }
-    }
-
-    setTransactions(filteredTransactions);
-  };
-
-  useEffect(() => {
-    applyFilters();
-    setPage(0);
-  }, [fromDate, toDate, valueSearch, noTransactionTypes, orderBy]);
 
   const paginatedList = transactions.slice(
     page * rowsPerPage,

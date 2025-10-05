@@ -1,9 +1,8 @@
 "use client";
 import { Header } from "./Header";
 import { Filters } from "@/components/Filters";
+import { Content } from "./Content";
 import { useRouter } from "next/navigation";
-import { GridTable } from "@/components/GridTable";
-import { FinancialSummary } from "@/components/FinancialSummary";
 import { useEffect, useState } from "react";
 
 export default function Dashboard() {
@@ -38,20 +37,7 @@ export default function Dashboard() {
 
       <Filters open={openFilters} onClose={() => setOpenFilters(false)} />
 
-      <div
-        style={{
-          gap: "12px",
-          flex: 1,
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          overflow: "auto",
-        }}
-      >
-        <FinancialSummary />
-
-        <GridTable />
-      </div>
+      <Content />
     </div>
   );
 }
