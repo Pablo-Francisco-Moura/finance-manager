@@ -4,13 +4,17 @@ import {
   TABLE_COLUMNS_TO_SORT,
 } from "@/constants/dashboard";
 import { Nav } from "./Nav";
+import { Graphics } from "@/components/Graphics";
 import { GridTable } from "@/components/GridTable";
+import { useNavStore } from "@/store/navStore";
 import { useFilterStore } from "@/store/filterStore";
 import { TypeValueSearch } from "@/types/search";
 import { FinancialSummary } from "@/components/FinancialSummary";
 import { useCallback, useEffect, useState } from "react";
+import { CircularProgress } from "@mui/material";
 
 export function Content() {
+  const { subRoute } = useNavStore();
   const { orderBy, fromDate, toDate, noTransactionTypes } = useFilterStore();
 
   const [page, setPage] = useState(0);
@@ -101,7 +105,6 @@ export function Content() {
       }}
     >
       <FinancialSummary transactions={transactions} />
-
       <div
         style={{
           gap: "12px",
@@ -111,15 +114,29 @@ export function Content() {
         }}
       >
         <Nav />
-
-        <GridTable
-          page={page}
-          orderBy={orderBy}
-          setPage={setPage}
-          valueSearch={valueSearch}
-          transactions={transactions}
-          setValueSearch={setValueSearch}
-        />
+        {subRoute === "extract" ? (
+          <GridTable
+            page={page}
+            orderBy={orderBy}
+            setPage={setPage}
+            valueSearch={valueSearch}
+            transactions={transactions}
+            setValueSearch={setValueSearch}
+          />
+        ) : subRoute === "graphic" ? (
+          <Graphics />
+        ) : (
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              height: "100%",
+            }}
+          >
+            <CircularProgress size={100} />
+          </div>
+        )}
       </div>
     </div>
   );
