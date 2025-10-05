@@ -6,27 +6,11 @@ import {
   FormControl,
 } from "@mui/material";
 import { TypeOrderBy } from "@/types/dashoard";
-import { useEffect, useState } from "react";
+import { useFilterStore } from "@/store/filterStore";
 import { ORDERS_BY, TABLE_COLUMNS_TO_SORT } from "@/constants/dashboard";
 
 export function OrderBy() {
-  const [orderBy, setOrderByState] = useState<TypeOrderBy | undefined>(
-    undefined
-  );
-
-  const setOrderBy = (order: TypeOrderBy) => {
-    setOrderByState(order);
-    localStorage.setItem("orderBy", JSON.stringify(order));
-  };
-
-  useEffect(() => {
-    const storedOrderBy = localStorage.getItem("orderBy");
-    if (storedOrderBy) {
-      try {
-        setOrderByState(JSON.parse(storedOrderBy));
-      } catch {}
-    }
-  }, []);
+  const { orderBy, setOrderBy } = useFilterStore();
 
   return (
     <div
